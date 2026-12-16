@@ -101,8 +101,8 @@ def check_rules(case_facts, ruleset: str = "admissibility") -> dict:
     verdict_ar = {"admissible": "مقبول شكلاً", "inadmissible": "مردود شكلاً", "not_applicable": "لا ينطبق"}[verdict]
 
     sources = [case["id"]]
-    for r in results:
-        if r["passed"] is not None and r["source"] and r["source"] not in sources:
+    for r in results:  # every article shown in the checklist can be cited, applicable or not
+        if r["source"] and r["source"] not in sources:
             sources.append(r["source"])
     if deadline and deadline["found"]:
         sources += [s for s in deadline["source_ids"] if s not in sources]

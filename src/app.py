@@ -2,8 +2,8 @@
 
     python -m src.app "ما حالة القضية رقم 3؟"
 
-Pipeline: route (embeddings, no LLM) -> decline / stub / tool loop with only
-the route's tools -> answer.
+Pipeline: route (embeddings, no LLM) -> decline / stub / fixed workflow
+(admissibility) / tool loop with only the route's tools -> answer.
 """
 
 from __future__ import annotations
@@ -14,6 +14,7 @@ from dataclasses import asdict, dataclass, field
 
 from src.llm import LoopResult, ToolCallLog, run_tool_loop
 from src.router import RouteDecision, route
+from src.workflows import admissibility
 
 
 @dataclass
@@ -52,6 +53,12 @@ def answer(question: str) -> Answer:
     if decision.kind in ("decline", "stub"):  # fixed reply, no LLM call
         result = Answer(question=question, answer=decision.reply, kind=decision.kind, route=decision.route,
                         route_score=decision.score, route_scores=decision.scores)
+    elif decision.route == "admissibility":   # fixed workflow, not a free agent
+        wf = admissibility.run(question)
+        result = Answer(question=question, answer=wf.answer, kind="workflow", route=decision.route,
+                        route_score=decision.score, tools_offered=[], tool_calls=wf.tool_calls,
+                        source_ids=wf.source_ids, llm_steps=wf.llm_steps, prompt_tokens=wf.prompt_tokens,
+                        completion_tokens=wf.completion_tokens, route_scores=decision.scores)
     else:
         result = _from_loop(question, decision, run_tool_loop(question, tool_names=decision.tools))
 
