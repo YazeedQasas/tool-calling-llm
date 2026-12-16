@@ -1,9 +1,11 @@
 # Central configuration. Everything here can be swapped without code changes.
 
 llm:
+  # 127.0.0.1, not localhost: on Windows, localhost tries IPv6 first and every new
+  # connection waited ~2 s before falling back (measured 2057 ms vs 15 ms).
   # Any OpenAI-compatible local server works: LM Studio (default), Ollama
   # (http://localhost:11434/v1) or vLLM in production.
-  base_url: http://localhost:1234/v1
+  base_url: http://127.0.0.1:1234/v1
   api_key: lm-studio          # local servers ignore this, but the client requires a value
   # Qwen3.5-4B Q4_K_M fits fully in a 6 GB GPU (~39 tok/s on a GTX 1660 Ti).
   # The 9B (qwen/qwen3.5-9b) spilled onto the CPU at ~4 tok/s on the same card.
@@ -17,7 +19,7 @@ llm:
   max_steps: 6                # tool-call loop limit (Phase 5)
 
 embeddings:
-  base_url: http://localhost:1234/v1
+  base_url: http://127.0.0.1:1234/v1
   api_key: lm-studio
   model: text-embedding-bge-m3
 

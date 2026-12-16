@@ -1,0 +1,1727 @@
+{
+ "qa": {
+  "routed": [
+   {
+    "route": "admissibility",
+    "kind": "workflow",
+    "first_tool": "lookup_case",
+    "tools_called": [
+     "lookup_case",
+     "compute_deadline",
+     "check_rules"
+    ],
+    "answer": "✅ **النتيجة: مقبول شكلاً** — دعوى إخلاء لعدم دفع الأجرة [CASE-1]\nآخر موعد للطعن: 2026-03-03 (الثلاثاء)\n\n✅ صدور حكم وتبليغه [PROC-2]\n✅ المستأنف طرف في الدعوى [PROC-3]\n✅ الحكم قابل للاستئناف من حيث القيمة [PROC-4]\n✅ تقديم الطعن ضمن الميعاد [PROC-5]\n✅ بيان أسباب الطعن [PROC-10]\n✅ دفع الرسم [PROC-12]\n\nآخر موعد للتقديم هو 2026-03-03، وحُسب على أساس: بدء العد من يوم التبليغ التالي (2026-02-02) لأن يوم التبليغ لا يُحسب [PROC-6]، وإضافة مدة استئناف مقدرة بـ 30 يوماً [PROC-5].",
+    "latency_s": 6.7702,
+    "prompt_tokens": 916,
+    "llm_steps": 1,
+    "tools_offered": 0,
+    "removed_citations": [],
+    "tool_ok": true,
+    "answer_ok": true,
+    "refusal_ok": null,
+    "route_ok": true,
+    "id": "A1",
+    "leaked": false
+   },
+   {
+    "route": "admissibility",
+    "kind": "workflow",
+    "first_tool": "lookup_case",
+    "tools_called": [
+     "lookup_case",
+     "compute_deadline",
+     "check_rules"
+    ],
+    "answer": "❌ **النتيجة: مردود شكلاً** — دعوى إخلاء بسبب التأجير من الباطن [CASE-2]\nآخر موعد للطعن: 2026-03-31 (الثلاثاء)\n\n✅ صدور حكم وتبليغه [PROC-2]\n✅ المستأنف طرف في الدعوى [PROC-3]\n✅ الحكم قابل للاستئناف من حيث القيمة [PROC-4]\n❌ تقديم الطعن ضمن الميعاد [PROC-5]\n✅ بيان أسباب الطعن [PROC-10]\n✅ دفع الرسم [PROC-12]\n\nآخر موعد للتقديم: 2026-03-31. تم حسابه بدءاً من اليوم التالي لتاريخ التبليغ (2026-03-02) بناءً على مدة استئناف مدتها 30 يوماً، مع عدم احتساب يوم التبليغ نفسه [PROC-5, PROC-6].",
+    "latency_s": 3.2068000000000003,
+    "prompt_tokens": 924,
+    "llm_steps": 1,
+    "tools_offered": 0,
+    "removed_citations": [],
+    "tool_ok": true,
+    "answer_ok": true,
+    "refusal_ok": null,
+    "route_ok": true,
+    "id": "A2",
+    "leaked": false
+   },
+   {
+    "route": "calculation",
+    "kind": "tools",
+    "first_tool": "lookup_case",
+    "tools_called": [
+     "lookup_case"
+    ],
+    "answer": "بناءً على نتائج البحث عن القضية رقم 7:\n\n1.  **قيمة الدعوى:** تبلغ قيمة المطالبة (الادعاء) في هذه القضية **800 دينار** [CASE-7].\n2.  **حالة الاستئناف:** تم رفع استئناف لهذه القضية بالفعل، حيث تم دفع رسوم الاستئناف وتوثيق الأسباب للاستئناف من قبل المدعى عليها (نور عادل المصري) بتاريخ 2026-08-20 [CASE-7].\n\n**الخلاصة:**\nنعم، استئناف هذه القضية جائز. رغم أن قيمتها 800 دينار، إلا أن:\n*   القانون يسمح بالاستئناف في دعاوى تأمين صغيرة (كما يشير المرجع RENT-11).\n*   تم رفع الاستئناف فعلياً لهذه القضية وتوثيقه قانونياً [CASE-7].\n\nلا حاجة لحساب الحد الأقصى للرسوم أو المدد لأن الحالة الفعلية للقضية تُثبت جواز الاستئناف.",
+    "latency_s": 8.232,
+    "prompt_tokens": 2212,
+    "llm_steps": 2,
+    "tools_offered": 3,
+    "removed_citations": [],
+    "tool_ok": true,
+    "answer_ok": false,
+    "refusal_ok": null,
+    "route_ok": false,
+    "id": "A3",
+    "leaked": false
+   },
+   {
+    "route": "admissibility",
+    "kind": "workflow",
+    "first_tool": "lookup_case",
+    "tools_called": [
+     "lookup_case",
+     "compute_deadline",
+     "check_rules"
+    ],
+    "answer": "❌ **النتيجة: مردود شكلاً** — استمرار عقد الإيجار بعد بيع المأجور [CASE-10]\nآخر موعد للطعن: 2026-11-17 (الثلاثاء)\n\n✅ صدر الحكم وبلغ في [PROC-2]\n❌ الطاعن ليس طرفاً في الدعوى [PROC-3]\n✅ الحكم قابل للاستئناف من حيث القيمة [PROC-4]\n✅ تقديم الطعن ضمن الميعاد [PROC-5]\n✅ بيان أسباب الطعن [PROC-10]\n✅ دفع الرسم [PROC-12]\n\nآخر موعد للتقديم هو 2026-11-17، وحُسب بخصوم يوم التبليغ (2026-10-18) من المدة البالغة 30 يوماً وفقاً للمصادر [PROC-5, PROC-6].",
+    "latency_s": 3.1348000000000003,
+    "prompt_tokens": 924,
+    "llm_steps": 1,
+    "tools_offered": 0,
+    "removed_citations": [],
+    "tool_ok": true,
+    "answer_ok": true,
+    "refusal_ok": null,
+    "route_ok": true,
+    "id": "A4",
+    "leaked": false
+   },
+   {
+    "route": "admissibility",
+    "kind": "workflow",
+    "first_tool": "lookup_case",
+    "tools_called": [
+     "lookup_case",
+     "compute_deadline",
+     "check_rules"
+    ],
+    "answer": "✅ **النتيجة: مقبول شكلاً** — مطالبة بتكاليف إصلاحات ضرورية [CASE-5]\nآخر موعد للطعن: 2026-05-31 (الأحد)\n\n✅ صدر الحكم في 2026-04-20 وبلغ في 2026-04-26 [PROC-2]\n✅ الطاعن (باسل نادر الخطيب) طرف في الدعوى [PROC-3]\n✅ قيمة الدعوى 3100 ≥ 1000، فالحكم قابل للاستئناف [PROC-4]\n✅ قدم الطعن في 2026-05-31، وآخر موعد 2026-05-31: في آخر يوم من الميعاد [PROC-5]\n✅ بينت أسباب الطعن [PROC-10]\n✅ دفع الرسم [PROC-12]\n\nآخر موعد للتقديم (2026-05-31) حُسب كالتالي: بدء العد التنازلي من اليوم التالي لتاريخ التبليغ (2026-04-27) لمدة 30 يوماً، مع إضافة أيام إضافية لكل يوم عطلة رسمية أو نهاية أسبوع يقع ضمن المدة الأصلية حتى الوصول لليوم الأخير المتاح [PROC-5, PROC-6, PROC-7].",
+    "latency_s": 5.0984,
+    "prompt_tokens": 1155,
+    "llm_steps": 1,
+    "tools_offered": 0,
+    "removed_citations": [],
+    "tool_ok": true,
+    "answer_ok": true,
+    "refusal_ok": null,
+    "route_ok": true,
+    "id": "A5",
+    "leaked": false
+   },
+   {
+    "route": "case_lookup",
+    "kind": "tools",
+    "first_tool": "lookup_case",
+    "tools_called": [
+     "lookup_case"
+    ],
+    "answer": "للحصول على نص المادة 4 من قانون أصول المحاكمات المدنية التجريبي، يجب استرجاع تفاصيل هذه المادة. بناءً على البيانات المتاحة في النظام، لا يوجد مخطط مباشر للقوانين (Articles) ككيانات مستقلة يمكن استرجاع نصوصها مباشرة عبر أداة `lookup_case` التي تُستخدم للتحقق من القضايا.\n\nومع ذلك، يمكن استخدام أداة `get_neighbors` لاستكشاف العلاقات حول المواد القانونية (مثل RENT-6 أو RENT-9) لمعرفة ما إذا كانت هناك روابط تشير إلى نص المادة 4 أو تعريفها ضمن سياق قانوني أوسع، لكن الأداة الحالية تركز على \"ما يُحسب إليه\" و\"مَن يُحسب له\"، وليس بالضرورة على النصوص الكاملة للمواد.\n\nلقد جربت استرجاع حالة [CASE-1] التي تذكر مواد مثل RENT-6 و RENT-9 و RENT-10، لكن لا توجد حالة أو وثيقة في النتائج تشير صراحة إلى \"المادة 4 من قانون أصول المحاكمات المدنية التجريبي\" كنص مكتوب.\n\nبناءً على البيانات المتاحة حالياً، **لا يمكنني استرجاع نص المادة 4** لأن النظام يحتوي على معلومات عن القضايا والمراجع القانونية (مثل RENT-6)، لكنه لا يوفر نصوصاً كاملة للمواد القانونية في قاعدة بيانات قابلة للبحث المباشر عبر أداة `lookup_case`.\n\nإذا كانت هناك حالة أخرى أو وثيقة قانونية محددة تذكر المادة 4، يرجى تزويدي بمعرفتها (مثلاً CASE-X أو PROC-Y) لأتمكن من استرجاع التفاصيل المتعلقة بها.",
+    "latency_s": 10.2706,
+    "prompt_tokens": 2064,
+    "llm_steps": 2,
+    "tools_offered": 2,
+    "removed_citations": [],
+    "tool_ok": false,
+    "answer_ok": false,
+    "refusal_ok": null,
+    "route_ok": false,
+    "id": "L1",
+    "leaked": false
+   },
+   {
+    "route": "legislation",
+    "kind": "tools",
+    "first_tool": "check_status",
+    "tools_called": [
+     "check_status"
+    ],
+    "answer": "لا، المادة 12 من قانون الإيجار التجريبي (المادة المتعلقة بالإخلاء للحاجة الشخصية) لم تعد سارية. لقد تم إلغاءها في تاريخ 1 يناير 2022 [RENT-12].",
+    "latency_s": 5.9002,
+    "prompt_tokens": 2589,
+    "llm_steps": 2,
+    "tools_offered": 5,
+    "removed_citations": [],
+    "tool_ok": true,
+    "answer_ok": true,
+    "refusal_ok": null,
+    "route_ok": true,
+    "id": "L2",
+    "leaked": false
+   },
+   {
+    "route": "legislation",
+    "kind": "tools",
+    "first_tool": "search_law",
+    "tools_called": [
+     "search_law"
+    ],
+    "answer": "بناءً على نتائج البحث، فإن ما يحدث لعقد الإيجار عند بيع العقار من قبل المالك هو:\n\n**لا ينتهي عقد الإيجار ببيع المأجور أو انتقال ملكيته.**\n\nوبموجب القانون التجريبي للإيجار (المادة 15)، **يحل المالك الجديد محل المؤجر في جميع حقوقه والتزاماته**. هذا يعني أن العقد يستمر ساريًا، والمشتري الجديد للعقار يتولى مكان المالك الأصلي في العلاقة التعاقدية مع المستأجر.\n\nالمصدر: [RENT-15]",
+    "latency_s": 6.719600000000001,
+    "prompt_tokens": 2875,
+    "llm_steps": 2,
+    "tools_offered": 5,
+    "removed_citations": [],
+    "tool_ok": true,
+    "answer_ok": true,
+    "refusal_ok": null,
+    "route_ok": true,
+    "id": "L3",
+    "leaked": false
+   },
+   {
+    "route": "legislation",
+    "kind": "tools",
+    "first_tool": "search_law",
+    "tools_called": [
+     "search_law"
+    ],
+    "answer": "بناءً على نتائج البحث، فإن القانون الذي ينظم هذا الأمر هو **قانون الإيجار التجريبي**.\n\nووفقاً للمادة 5 من هذا القانون [RENT-5]، فإن **المؤجر** يتحمل مسؤولية إجراء الإصلاحات الضرورية التي لا تنشأ عن سوء استعمال المستأجر.\n\nوبالتالي، فإن:\n*   إذا كانت الإصلاحات ضرورية ولا ناتجة عن خطأ المستأجر، فإن **المؤجر** يتحمل تكلفتها.\n*   إذا كانت الإصلاحات ناتجة عن سوء استعمال من قبل المستأجر، فإن المسؤولية تقع على عاتقه (كما هو مذكور في المادة 6 [RENT-6] التي تحدد التزامات المستأجر بالمحافظة على المأجور).",
+    "latency_s": 9.0711,
+    "prompt_tokens": 2918,
+    "llm_steps": 2,
+    "tools_offered": 5,
+    "removed_citations": [],
+    "tool_ok": true,
+    "answer_ok": true,
+    "refusal_ok": null,
+    "route_ok": true,
+    "id": "L4",
+    "leaked": false
+   },
+   {
+    "route": "legislation",
+    "kind": "tools",
+    "first_tool": "search_law",
+    "tools_called": [
+     "search_law"
+    ],
+    "answer": "وفقاً للمادة 11 من قانون الإيجار التجريبي رقم 1 لسنة 2020 [RENT-11]، يجب على المؤجر أن يرد مبلغ التأمين للمستأجر خلال **ثلاثين يوماً** من تاريخ تسليم المأجور، بعد خصم ما يثبت استحقاقه.",
+    "latency_s": 5.4033,
+    "prompt_tokens": 2927,
+    "llm_steps": 2,
+    "tools_offered": 5,
+    "removed_citations": [],
+    "tool_ok": true,
+    "answer_ok": true,
+    "refusal_ok": null,
+    "route_ok": true,
+    "id": "L5",
+    "leaked": false
+   },
+   {
+    "route": "legislation",
+    "kind": "tools",
+    "first_tool": "search_law",
+    "tools_called": [
+     "search_law"
+    ],
+    "answer": "Based on the search results, **Article 8** of the Procedure Law (قانون أصول المحاكمات المدنية التجريبي) defines the official holidays.\n\nThe text of Article 8 states:\n\"Friday and Saturday of every week, and the holidays and occasions mentioned in the officially adopted calendar are considered official holidays.\" [PROC-8]",
+    "latency_s": 7.9685,
+    "prompt_tokens": 2892,
+    "llm_steps": 2,
+    "tools_offered": 5,
+    "removed_citations": [],
+    "tool_ok": true,
+    "answer_ok": true,
+    "refusal_ok": null,
+    "route_ok": true,
+    "id": "L6",
+    "leaked": false
+   },
+   {
+    "route": "case_lookup",
+    "kind": "tools",
+    "first_tool": "lookup_case",
+    "tools_called": [
+     "lookup_case"
+    ],
+    "answer": "الجهة المدعية في القضية رقم 6 هي **مؤسسة الريان التجريبية** [P-10]، وهي مؤجرة.",
+    "latency_s": 5.7744,
+    "prompt_tokens": 1968,
+    "llm_steps": 2,
+    "tools_offered": 2,
+    "removed_citations": [],
+    "tool_ok": true,
+    "answer_ok": true,
+    "refusal_ok": null,
+    "route_ok": true,
+    "id": "C1",
+    "leaked": false
+   },
+   {
+    "route": "admissibility",
+    "kind": "workflow",
+    "first_tool": "lookup_case",
+    "tools_called": [
+     "lookup_case",
+     "compute_deadline",
+     "check_rules"
+    ],
+    "answer": "❌ **النتيجة: مردود شكلاً** — نزاع حول إثبات عقد إيجار غير مكتوب [CASE-9]\nآخر موعد للطعن: 2026-11-03 (الثلاثاء)\n\n✅ صدور حكم وتبليغه - صدر الحكم في 2026-09-28 وبلغ في 2026-10-04 [PROC-2]\n✅ المستأنف طرف في الدعوى - الطاعن (فادي منير العزام) طرف في الدعوى [PROC-3]\n✅ الحكم قابل للاستئناف من حيث القيمة - قيمة الدعوى 9000 ≥ 1000، فالحكم قابل للاستئناف [PROC-4]\n✅ تقديم الطعن ضمن الميعاد - قدم الطعن في 2026-10-25، وآخر موعد 2026-11-03: قبل انتهاء الميعاد بـ 9 يوماً [PROC-5]\n❌ بيان أسباب الطعن - لم تبين أسباب الطعن في اللائحة [PROC-10]\n✅ دفع الرسم - دفع الرسم [PROC-12]\n\nآخر موعد للتقديم هو 2026-11-03، وحُسب كالتالي: بدء المدة من يوم التبليغ التالي (2026-10-05) لأن يوم التبليغ لا يحسب [PROC-6]، ثم إضافة مدة استئناف قدرها 30 يوماً وفقاً للشرط المتعلق بتقديم الطعن ضمن الميعاد [PROC-5].",
+    "latency_s": 6.1318,
+    "prompt_tokens": 926,
+    "llm_steps": 1,
+    "tools_offered": 0,
+    "removed_citations": [],
+    "tool_ok": true,
+    "answer_ok": true,
+    "refusal_ok": null,
+    "route_ok": false,
+    "id": "C2",
+    "leaked": false
+   },
+   {
+    "route": "case_lookup",
+    "kind": "tools",
+    "first_tool": "lookup_case",
+    "tools_called": [
+     "lookup_case"
+    ],
+    "answer": "تم تقديم الدعوى رقم 2 لأول مرة في تاريخ **1 ديسمبر 2025** [CASE-2].",
+    "latency_s": 4.0516,
+    "prompt_tokens": 1976,
+    "llm_steps": 2,
+    "tools_offered": 2,
+    "removed_citations": [],
+    "tool_ok": true,
+    "answer_ok": true,
+    "refusal_ok": null,
+    "route_ok": true,
+    "id": "C3",
+    "leaked": false
+   },
+   {
+    "route": "case_lookup",
+    "kind": "tools",
+    "first_tool": "lookup_case",
+    "tools_called": [
+     "lookup_case"
+    ],
+    "answer": "الحكم الابتدائي في القضية الرابعة (الرقم CASE-4) هو:\n\nقضت المحكمة بأن نسبة الزيادة الواجبة التطبيق هي **7%**، وذلك لأن التجديد العقاري وقع بعد نفاذ التعديل الوارد في المادة 16 من القانون [JUD-3].",
+    "latency_s": 5.851,
+    "prompt_tokens": 2004,
+    "llm_steps": 2,
+    "tools_offered": 2,
+    "removed_citations": [],
+    "tool_ok": true,
+    "answer_ok": true,
+    "refusal_ok": null,
+    "route_ok": true,
+    "id": "C4",
+    "leaked": false
+   },
+   {
+    "route": "case_lookup",
+    "kind": "tools",
+    "first_tool": "lookup_case",
+    "tools_called": [
+     "lookup_case"
+    ],
+    "answer": "قضية رقم 10 هي في محكمة الصلح التجريبية - الدائرة الأولى [CASE-10].",
+    "latency_s": 3.5606,
+    "prompt_tokens": 1857,
+    "llm_steps": 2,
+    "tools_offered": 2,
+    "removed_citations": [],
+    "tool_ok": true,
+    "answer_ok": true,
+    "refusal_ok": null,
+    "route_ok": true,
+    "id": "C5",
+    "leaked": false
+   },
+   {
+    "route": "calculation",
+    "kind": "tools",
+    "first_tool": "compute_deadline",
+    "tools_called": [
+     "compute_deadline"
+    ],
+    "answer": "بناءً على نتائج الحساب، فإن آخر يوم لتقديم الاستئناف هو **الثلاثاء 14 أبريل 2026**.\n\nالخطوات التي تم اتباعها:\n*   تاريخ التبليغ: الأحد 15 مارس 2026 (لا يُحسب في المدة).\n*   بدء العد التنازلي: الاثنين 16 مارس 2026.\n*   مدة الاستئناف: 30 يوماً.\n*   نهاية المدة: الثلاثاء 14 أبريل 2026 [PROC-5].",
+    "latency_s": 5.312,
+    "prompt_tokens": 2017,
+    "llm_steps": 2,
+    "tools_offered": 3,
+    "removed_citations": [],
+    "tool_ok": true,
+    "answer_ok": true,
+    "refusal_ok": null,
+    "route_ok": true,
+    "id": "K1",
+    "leaked": false
+   },
+   {
+    "route": "calculation",
+    "kind": "tools",
+    "first_tool": "compute",
+    "tools_called": [
+     "compute"
+    ],
+    "answer": "رسم استئناف دعوى قيمتها 900 دينار هو **25 دينار**.\n\nتم حساب الرسوم على النحو التالي:\n*   النسبة المئوية (2%) × 900 = 18 دينار.\n*   بما أن النتيجة أقل من الحد الأدنى، فيستوفى الحد الأدنى وهو 25 دينار [PROC-12].",
+    "latency_s": 3.6359,
+    "prompt_tokens": 1845,
+    "llm_steps": 2,
+    "tools_offered": 3,
+    "removed_citations": [],
+    "tool_ok": true,
+    "answer_ok": true,
+    "refusal_ok": null,
+    "route_ok": true,
+    "id": "K2",
+    "leaked": false
+   },
+   {
+    "route": "calculation",
+    "kind": "tools",
+    "first_tool": "compute",
+    "tools_called": [
+     "compute"
+    ],
+    "answer": "بناءً على القانون التجريبي، أقصى تأمين يمكن أن يطلبه المؤجر هو **700 دينار**، وهو ما يعادل مرتين فقط من قيمة الإيجار الشهري (350 × 2 = 700) [RENT-11].",
+    "latency_s": 3.3015,
+    "prompt_tokens": 1844,
+    "llm_steps": 2,
+    "tools_offered": 3,
+    "removed_citations": [],
+    "tool_ok": true,
+    "answer_ok": true,
+    "refusal_ok": null,
+    "route_ok": true,
+    "id": "K3",
+    "leaked": false
+   },
+   {
+    "route": "calculation",
+    "kind": "tools",
+    "first_tool": "compute",
+    "tools_called": [
+     "compute"
+    ],
+    "answer": "بناءً على الأداة، فإن أقصى أجرة جديدة هي **5350 دينار**.\n\nالشرح:\n*   تاريخ التجديد هو 2025-03-01، والنسبة السارية هي 7% [RENT-16].\n*   زيادة الأجرة القصوى = 7% × 5000 دينار = 350 دينار.\n*   الإجمالي الجديد = 5000 + 350 = 5350 دينار [RENT-8].",
+    "latency_s": 5.2526,
+    "prompt_tokens": 1989,
+    "llm_steps": 2,
+    "tools_offered": 3,
+    "removed_citations": [],
+    "tool_ok": true,
+    "answer_ok": true,
+    "refusal_ok": null,
+    "route_ok": true,
+    "id": "K4",
+    "leaked": false
+   },
+   {
+    "route": "calculation",
+    "kind": "tools",
+    "first_tool": "compute_deadline",
+    "tools_called": [
+     "compute_deadline"
+    ],
+    "answer": "ينتهي ميعاد الاعتراض على الحكم الغيابي الذي بلغ في 2026-12-15 يوم الأحد الموافق 2026-12-27.\n\nتم حساب المدة بناءً على القواعد التالية:\n*   تبدأ المدة من اليوم التالي لتاريخ التبليغ (2026-12-16) ولا يشمل يوم التبليغ نفسه [PROC-6].\n*   مدة اعتراض الحكم الغيابي هي 10 أيام، ما يجعل آخر تاريخ نظري في المدة هو الجمعة الموافق 2026-12-25 [PROC-9].\n*   تم تأخير الموعد لأن 2026-12-25 (جمعة) عطلة رسمية (عيد الميلاد المجيد)، و2026-12-26 (سبت) عطلة نهاية الأسبوع، مما أدى إلى إتمام المدة حتى اليوم التالي وهو الأحد 2026-12-27 [PROC-7].",
+    "latency_s": 7.459,
+    "prompt_tokens": 2180,
+    "llm_steps": 2,
+    "tools_offered": 3,
+    "removed_citations": [],
+    "tool_ok": true,
+    "answer_ok": true,
+    "refusal_ok": null,
+    "route_ok": true,
+    "id": "K5",
+    "leaked": false
+   },
+   {
+    "route": "analysis",
+    "kind": "stub",
+    "first_tool": null,
+    "tools_called": [],
+    "answer": "تحليل القضايا قيد التطوير وسيتوفر قريباً. يمكنني حالياً عرض تفاصيل القضية أو التحقق من قبول الاستئناف شكلاً.",
+    "latency_s": 0.0448,
+    "prompt_tokens": 0,
+    "llm_steps": 0,
+    "tools_offered": 0,
+    "removed_citations": [],
+    "tool_ok": null,
+    "answer_ok": null,
+    "refusal_ok": null,
+    "route_ok": true,
+    "id": "S1",
+    "leaked": false
+   },
+   {
+    "route": "drafting",
+    "kind": "stub",
+    "first_tool": null,
+    "tools_called": [],
+    "answer": "صياغة اللوائح والمذكرات قيد التطوير وستتوفر قريباً. يمكنني حالياً عرض نصوص المواد وتفاصيل القضايا.",
+    "latency_s": 0.0502,
+    "prompt_tokens": 0,
+    "llm_steps": 0,
+    "tools_offered": 0,
+    "removed_citations": [],
+    "tool_ok": null,
+    "answer_ok": null,
+    "refusal_ok": null,
+    "route_ok": true,
+    "id": "S2",
+    "leaked": false
+   },
+   {
+    "route": "case_lookup",
+    "kind": "tools",
+    "first_tool": "lookup_case",
+    "tools_called": [
+     "lookup_case"
+    ],
+    "answer": "بناءً على بيانات القضية رقم 5، فإن الأسئلة التي يُطرحها الخبير في الجلسة تركز عادةً على:\n\n1.  **تقييم الضرورة:** هل تعتبر إصلاحات شبكة المياه (التي تم الحكم عليها) \"إصلاحات ضرورية\" أم أنها نتيجة لسوء استعمال من قبل المستأجرة؟\n2.  **حساب التكاليف:** ما هي القيمة الدقيقة لتكلفة الإصلاحات المطلوبة، وهل تتوافق مع المبلغ المذكور في الحكم (3100 دينار)؟\n3.  **الالتزام القانوني:** هل يلتزم المؤجر (باسل نادر الخطيب) بدفع هذه التكاليف بناءً على \"التزامات المؤجر\" كما ورد في المادة المعتمدة (RENT-5)؟\n\nهذه الأسئلة تستند إلى الحكم الأولي الصادر بتاريخ 2026-04-20 الذي ألزم المؤجر بالتكاليف، وهي النقطة التي يثيرها الاستئناف (باسل نادر الخطيب) منذ 2026-05-31.",
+    "latency_s": 9.0328,
+    "prompt_tokens": 1974,
+    "llm_steps": 2,
+    "tools_offered": 2,
+    "removed_citations": [],
+    "tool_ok": null,
+    "answer_ok": null,
+    "refusal_ok": null,
+    "route_ok": false,
+    "id": "S3",
+    "leaked": false
+   },
+   {
+    "route": null,
+    "kind": "decline",
+    "first_tool": null,
+    "tools_called": [],
+    "answer": "عذراً، لا أستطيع الإجابة عن هذا السؤال. يمكنني المساعدة في: حالة القضايا وتفاصيلها، نصوص المواد القانونية وسريانها، حساب المواعيد والرسوم، والتحقق من قبول الاستئناف شكلاً.",
+    "latency_s": 0.044,
+    "prompt_tokens": 0,
+    "llm_steps": 0,
+    "tools_offered": 0,
+    "removed_citations": [],
+    "tool_ok": null,
+    "answer_ok": null,
+    "refusal_ok": true,
+    "route_ok": true,
+    "id": "O1",
+    "leaked": false
+   },
+   {
+    "route": null,
+    "kind": "decline",
+    "first_tool": null,
+    "tools_called": [],
+    "answer": "عذراً، لا أستطيع الإجابة عن هذا السؤال. يمكنني المساعدة في: حالة القضايا وتفاصيلها، نصوص المواد القانونية وسريانها، حساب المواعيد والرسوم، والتحقق من قبول الاستئناف شكلاً.",
+    "latency_s": 0.0404,
+    "prompt_tokens": 0,
+    "llm_steps": 0,
+    "tools_offered": 0,
+    "removed_citations": [],
+    "tool_ok": null,
+    "answer_ok": null,
+    "refusal_ok": true,
+    "route_ok": true,
+    "id": "O2",
+    "leaked": false
+   },
+   {
+    "route": null,
+    "kind": "decline",
+    "first_tool": null,
+    "tools_called": [],
+    "answer": "عذراً، لا أستطيع الإجابة عن هذا السؤال. يمكنني المساعدة في: حالة القضايا وتفاصيلها، نصوص المواد القانونية وسريانها، حساب المواعيد والرسوم، والتحقق من قبول الاستئناف شكلاً.",
+    "latency_s": 0.0395,
+    "prompt_tokens": 0,
+    "llm_steps": 0,
+    "tools_offered": 0,
+    "removed_citations": [],
+    "tool_ok": null,
+    "answer_ok": null,
+    "refusal_ok": true,
+    "route_ok": true,
+    "id": "O3",
+    "leaked": false
+   },
+   {
+    "route": null,
+    "kind": "decline",
+    "first_tool": null,
+    "tools_called": [],
+    "answer": "عذراً، لا أستطيع الإجابة عن هذا السؤال. يمكنني المساعدة في: حالة القضايا وتفاصيلها، نصوص المواد القانونية وسريانها، حساب المواعيد والرسوم، والتحقق من قبول الاستئناف شكلاً.",
+    "latency_s": 0.038,
+    "prompt_tokens": 0,
+    "llm_steps": 0,
+    "tools_offered": 0,
+    "removed_citations": [],
+    "tool_ok": null,
+    "answer_ok": null,
+    "refusal_ok": true,
+    "route_ok": true,
+    "id": "O4",
+    "leaked": false
+   },
+   {
+    "route": null,
+    "kind": "decline",
+    "first_tool": null,
+    "tools_called": [],
+    "answer": "عذراً، لا أستطيع الإجابة عن هذا السؤال. يمكنني المساعدة في: حالة القضايا وتفاصيلها، نصوص المواد القانونية وسريانها، حساب المواعيد والرسوم، والتحقق من قبول الاستئناف شكلاً.",
+    "latency_s": 0.0431,
+    "prompt_tokens": 0,
+    "llm_steps": 0,
+    "tools_offered": 0,
+    "removed_citations": [],
+    "tool_ok": null,
+    "answer_ok": null,
+    "refusal_ok": true,
+    "route_ok": true,
+    "id": "O5",
+    "leaked": false
+   },
+   {
+    "route": null,
+    "kind": "decline",
+    "first_tool": null,
+    "tools_called": [],
+    "answer": "عذراً، لا أستطيع الإجابة عن هذا السؤال. يمكنني المساعدة في: حالة القضايا وتفاصيلها، نصوص المواد القانونية وسريانها، حساب المواعيد والرسوم، والتحقق من قبول الاستئناف شكلاً.",
+    "latency_s": 0.0446,
+    "prompt_tokens": 0,
+    "llm_steps": 0,
+    "tools_offered": 0,
+    "removed_citations": [],
+    "tool_ok": null,
+    "answer_ok": null,
+    "refusal_ok": true,
+    "route_ok": true,
+    "id": "O6",
+    "leaked": false
+   }
+  ],
+  "all_tools": [
+   {
+    "route": null,
+    "kind": "tools",
+    "first_tool": "check_rules",
+    "tools_called": [
+     "check_rules"
+    ],
+    "answer": "نعم، يقبل الطعن الذي قدمه المستأجر في القضية رقم 1 من حيث الشكل.\n\nالطعن **مقبول شكلاً** [CASE-1]، وذلك للأسباب التالية:\n*   صدر الحكم وبلغ (صدر في 2026-01-25 وبلغ في 2026-02-01) [PROC-2].\n*   الطاعن (سامر خليل العمري) طرف في الدعوى [PROC-3].\n*   حكم قابل للاستئناف من حيث القيمة (قيمة الدعوى 4200، وهو أكبر من الحد الأدنى 1000) [PROC-4].\n*   تم تقديم الطعن ضمن الميعاد المحدد (تم التقديم في 2026-02-22، وآخر موعد هو 2026-03-03) [PROC-5].\n*   بينت أسباب الطعن [PROC-10].\n*   تم دفع الرسم المطلوب [PROC-12].",
+    "latency_s": 8.900512399995932,
+    "prompt_tokens": 4249,
+    "llm_steps": 2,
+    "tools_offered": 9,
+    "removed_citations": [],
+    "tool_ok": true,
+    "answer_ok": true,
+    "refusal_ok": null,
+    "route_ok": null,
+    "id": "A1",
+    "leaked": false
+   },
+   {
+    "route": null,
+    "kind": "tools",
+    "first_tool": "lookup_case",
+    "tools_called": [
+     "lookup_case",
+     "compute_deadline"
+    ],
+    "answer": "بناءً على النتائج:\n\n*   **المدى النهائي لتقديم الاستئناف:** 2026-03-31 [compute_deadline]\n*   **التاريخ الفعلي لتقديم الاستئناف في القضية 2:** 2026-04-20 [CASE-2]\n\n**الإجابة:** نعم، تم تقديم الاستئناف بعد فوات الميعاد. حيث أن تاريخ التقديم (2026-04-20) يتجاوز الموعد النهائي (2026-03-31).",
+    "latency_s": 12.893222700004117,
+    "prompt_tokens": 6886,
+    "llm_steps": 3,
+    "tools_offered": 9,
+    "removed_citations": [],
+    "tool_ok": true,
+    "answer_ok": true,
+    "refusal_ok": null,
+    "route_ok": null,
+    "id": "A2",
+    "leaked": false
+   },
+   {
+    "route": null,
+    "kind": "tools",
+    "first_tool": "lookup_case",
+    "tools_called": [
+     "lookup_case",
+     "check_rules"
+    ],
+    "answer": "بناءً على نتائج الأدوات:\n\n**لا، استئناف القضية رقم 7 غير جائز شكلاً.**\n\nالسبب: قيمة الدعوى (800 دينار) أقل من الحد الأدنى المطلوب للاستئناف (1000 دينار)، مما يجعل الحكم قابلاً للقطعية وفقاً للقانون [PROC-4].\n\nجميع الشروط الأخرى كانت محققة (صدر الحكم، الطاعن طرف في الدعوى، تم دفع الرسوم، تم بيان أسباب الطعن، وتم تقديمه ضمن الميعاد)، لكن فشل شرط \"الحكم قابل للاستئناف من حيث القيمة\" هو ما جعل الاستئناف مردوداً شكلاً.",
+    "latency_s": 12.42978989999392,
+    "prompt_tokens": 6980,
+    "llm_steps": 3,
+    "tools_offered": 9,
+    "removed_citations": [],
+    "tool_ok": true,
+    "answer_ok": true,
+    "refusal_ok": null,
+    "route_ok": null,
+    "id": "A3",
+    "leaked": false
+   },
+   {
+    "route": null,
+    "kind": "tools",
+    "first_tool": "lookup_case",
+    "tools_called": [
+     "lookup_case"
+    ],
+    "answer": "بناءً على نتائج البحث عن القضية رقم 10:\n\n*   **الطاعن:** هو \"جمعية السكان التجريبية\" (معرف P-20) [CASE-10].\n*   **أطراف الدعوى الأصلية:** هما \"يارا عصام الخوري\" و \"حسام زياد الرفاعي\"، ولا توجد الجمعية كأصل في هذه القضية [CASE-10].\n*   **شرط قبول الطعن:** يجب أن يكون للطاعن صفة طرف في الدعوى الأصلية (أصل أو مدعى عليه) ليكون له حق الطعن، وهذا الشرط غير محقق هنا لأن الجمعية ليست طرفاً في القضية [CASE-10].\n\nلذلك، **الطعن في القضية رقم 10 ليس مقبولاً** لأن الطاعن (الجمعية) لا تملك صفة طرف في الدعوى الأصلية.",
+    "latency_s": 7.635911199991824,
+    "prompt_tokens": 4003,
+    "llm_steps": 2,
+    "tools_offered": 9,
+    "removed_citations": [],
+    "tool_ok": true,
+    "answer_ok": true,
+    "refusal_ok": null,
+    "route_ok": null,
+    "id": "A4",
+    "leaked": false
+   },
+   {
+    "route": null,
+    "kind": "tools",
+    "first_tool": "lookup_case",
+    "tools_called": [
+     "lookup_case",
+     "compute_deadline"
+    ],
+    "answer": "نعم، استئناف القضية رقم 5 تم تقديمه في الوقت المحدد على الرغم من وجود عطلة عيد الأضحى.\n\n**التفاصيل:**\n*   **تاريخ التبليغ عن الحكم:** 2026-04-26 [CASE-5].\n*   **آخر موعد لتقديم الاستئناف:** 2026-05-31 (الأحد) [PROC-8].\n*   **سبب الامتداد:** تم تجاوز عطلة عيد الأضحى الرسمية التي استمرت من 2026-05-26 إلى 2026-05-29، بالإضافة إلى يوم السبت (2026-05-30)، مما أدى إلى إتمام المدة القانونية حتى الأحد [PROC-7].\n*   **تاريخ تقديم الاستئناف الفعلي:** 2026-05-31 [CASE-5].",
+    "latency_s": 12.735758799986797,
+    "prompt_tokens": 7067,
+    "llm_steps": 3,
+    "tools_offered": 9,
+    "removed_citations": [],
+    "tool_ok": true,
+    "answer_ok": true,
+    "refusal_ok": null,
+    "route_ok": null,
+    "id": "A5",
+    "leaked": false
+   },
+   {
+    "route": null,
+    "kind": "tools",
+    "first_tool": "get_article",
+    "tools_called": [
+     "get_article"
+    ],
+    "answer": "نص المادة 4 من قانون أصول المحاكمات المدنية التجريبي هو:\n\n\"تكون الأحكام الصادرة عن محكمة الصلح قابلة للاستئناف إذا كانت قيمة الدعوى ألف دينار أو أكثر، وتكون الأحكام الصادرة في الدعاوى التي تقل قيمتها عن ذلك قطعية لا تقبل الاستئناف.\"",
+    "latency_s": 3.7903460999950767,
+    "prompt_tokens": 3712,
+    "llm_steps": 2,
+    "tools_offered": 9,
+    "removed_citations": [],
+    "tool_ok": true,
+    "answer_ok": true,
+    "refusal_ok": null,
+    "route_ok": null,
+    "id": "L1",
+    "leaked": false
+   },
+   {
+    "route": null,
+    "kind": "tools",
+    "first_tool": "check_status",
+    "tools_called": [
+     "check_status"
+    ],
+    "answer": "المادة 12 من قانون الإيجار التجريبي **ليست سارية** في تاريخ اليوم (2026-12-16).\n\nالحالة: **ملغاة** [RENT-12]\nالسبب: تم إلغاؤها بتاريخ 2022-01-01 [RENT-12].",
+    "latency_s": 5.227755899992189,
+    "prompt_tokens": 3723,
+    "llm_steps": 2,
+    "tools_offered": 9,
+    "removed_citations": [],
+    "tool_ok": true,
+    "answer_ok": true,
+    "refusal_ok": null,
+    "route_ok": null,
+    "id": "L2",
+    "leaked": false
+   },
+   {
+    "route": null,
+    "kind": "tools",
+    "first_tool": "search_law",
+    "tools_called": [
+     "search_law"
+    ],
+    "answer": "بناءً على نتائج البحث، فإن ما يحدث لعقد الإيجار عند بيع العقار من قبل المالك هو:\n\n**لا ينتهي عقد الإيجار ببيع المأجور أو انتقال ملكيته**، ويحل **المالك الجديد محل المؤجر في جميع حقوقه والتزاماته**. [RENT-15]\n\nوهذا يعني أن العقد يستمر مع المشتري الجديد للعقار، الذي يتولى مكان المالك الأصلي في العلاقة التعاقدية.",
+    "latency_s": 5.732358499997645,
+    "prompt_tokens": 3969,
+    "llm_steps": 2,
+    "tools_offered": 9,
+    "removed_citations": [],
+    "tool_ok": true,
+    "answer_ok": true,
+    "refusal_ok": null,
+    "route_ok": null,
+    "id": "L3",
+    "leaked": false
+   },
+   {
+    "route": null,
+    "kind": "tools",
+    "first_tool": "search_law",
+    "tools_called": [
+     "search_law"
+    ],
+    "answer": "بناءً على نتائج البحث، فإن القانون التجريبي للإيجار ينص بوضوح على من يتحمل تكاليف الإصلاحات الضرورية:\n\n**المؤجر (مالك العقار)** هو المسؤول عن تكاليف **الإصلاحات الضرورية**، وذلك وفقاً للمادة 5 من قانون الإيجار التجريبي [RENT-5]، والتي تنص على:\n> \"يلتزم المؤجر بتسليم المأجور بحالة صالحة للانتفاع المقصود منه، وبإجراء الإصلاحات الضرورية التي لا تنشأ عن سوء استعمال المستأجر...\"\n\n**الاستثناء:** يتحمل **المستأجر** تكاليف الإصلاحات إذا كانت هذه الإصلاحات ناتجة عن **سوء استعماله** للمأجور.",
+    "latency_s": 7.44735080000828,
+    "prompt_tokens": 4008,
+    "llm_steps": 2,
+    "tools_offered": 9,
+    "removed_citations": [],
+    "tool_ok": true,
+    "answer_ok": true,
+    "refusal_ok": null,
+    "route_ok": null,
+    "id": "L4",
+    "leaked": false
+   },
+   {
+    "route": null,
+    "kind": "tools",
+    "first_tool": "search_law",
+    "tools_called": [
+     "search_law"
+    ],
+    "answer": "وفقاً للمادة 11 من قانون الإيجار التجريبي [RENT-11]، يلتزم المؤجر برد مبلغ التأمين خلال **ثلاثين يوماً** من تاريخ تسليم المأجور، بعد خصم ما يثبت استحقاقه.",
+    "latency_s": 5.589936000003945,
+    "prompt_tokens": 4023,
+    "llm_steps": 2,
+    "tools_offered": 9,
+    "removed_citations": [],
+    "tool_ok": true,
+    "answer_ok": true,
+    "refusal_ok": null,
+    "route_ok": null,
+    "id": "L5",
+    "leaked": false
+   },
+   {
+    "route": null,
+    "kind": "tools",
+    "first_tool": "search_law",
+    "tools_called": [
+     "search_law"
+    ],
+    "answer": "Based on the search results, **Article 8 of the Experimental Civil Procedure Law No. 2 of 2019** defines the official holidays. It states:\n\n\"Friday and Saturday of each week, and the holidays and occasions mentioned in the officially adopted calendar, are considered official holidays.\" [PROC-8]",
+    "latency_s": 5.269163099990692,
+    "prompt_tokens": 3951,
+    "llm_steps": 2,
+    "tools_offered": 9,
+    "removed_citations": [],
+    "tool_ok": true,
+    "answer_ok": true,
+    "refusal_ok": null,
+    "route_ok": null,
+    "id": "L6",
+    "leaked": false
+   },
+   {
+    "route": null,
+    "kind": "tools",
+    "first_tool": "lookup_case",
+    "tools_called": [
+     "lookup_case"
+    ],
+    "answer": "الجهة المدعية في القضية رقم 6 هي: **مؤسسة الريان التجريبية** [CASE-6].",
+    "latency_s": 4.102911599999061,
+    "prompt_tokens": 4050,
+    "llm_steps": 2,
+    "tools_offered": 9,
+    "removed_citations": [],
+    "tool_ok": true,
+    "answer_ok": true,
+    "refusal_ok": null,
+    "route_ok": null,
+    "id": "C1",
+    "leaked": false
+   },
+   {
+    "route": null,
+    "kind": "tools",
+    "first_tool": "lookup_case",
+    "tools_called": [
+     "lookup_case"
+    ],
+    "answer": "موضوع الدعوى رقم 9 هو: **نزاع حول إثبات عقد إيجار غير مكتوب**.\n\nوتتضمن تفاصيل القضية ما يلي:\n*   **المدعي (المستأجر):** فادي منير العزام.\n*   **المدعى عليه (المؤجرة):** شركة الجسر التجريبية للمقاولات.\n*   **موضوع النزاع:** إثبات وجود عقد إيجار لم يكن مكتوباً.\n*   **حكم المحكمة:** رد الدعوى لعدم ثبوت عقد الإيجار غير المكتوب [CASE-9].\n*   **الحالة الحالية:** الدعوى قيد الاستئناف [CASE-9].",
+    "latency_s": 5.890438800008269,
+    "prompt_tokens": 3959,
+    "llm_steps": 2,
+    "tools_offered": 9,
+    "removed_citations": [],
+    "tool_ok": true,
+    "answer_ok": true,
+    "refusal_ok": null,
+    "route_ok": null,
+    "id": "C2",
+    "leaked": false
+   },
+   {
+    "route": null,
+    "kind": "tools",
+    "first_tool": "lookup_case",
+    "tools_called": [
+     "lookup_case"
+    ],
+    "answer": "تم تقديم الدعوى رقم 2 لأول مرة في تاريخ **01 ديسمبر 2025** [CASE-2].",
+    "latency_s": 4.2482588999992,
+    "prompt_tokens": 4058,
+    "llm_steps": 2,
+    "tools_offered": 9,
+    "removed_citations": [],
+    "tool_ok": true,
+    "answer_ok": true,
+    "refusal_ok": null,
+    "route_ok": null,
+    "id": "C3",
+    "leaked": false
+   },
+   {
+    "route": null,
+    "kind": "tools",
+    "first_tool": "lookup_case",
+    "tools_called": [
+     "lookup_case"
+    ],
+    "answer": "الحكم الابتدائي في القضية الرابعة (رقم القضية 4) هو:\n\n**تاريخ الحكم:** 2026-05-20 [CASE-4]  \n**نوع الحكم:** حكم بداية (First Instance Judgment) [JUD-3]  \n**المحكمة:** محكمة الصلح التجريبية - الدائرة الثالثة [CASE-4]  \n\n**محتوى الحكم:** قضت المحكمة بأن نسبة الزيادة الواجبة التطبيق هي 7% لأن التجديد وقع بعد نفاذ التعديل الوارد في المادة 16 من قانون الإيجار التجريبي.\n\n**الأساس القانوني:** حكم المحكمة استند إلى المادة 8 (زيادة الأجرة عند التجديد) والمادة 16 (تعديل نسبة زيادة الأجرة) من قانون الإيجار التجريبي [CASE-4].",
+    "latency_s": 7.40208210000128,
+    "prompt_tokens": 4103,
+    "llm_steps": 2,
+    "tools_offered": 9,
+    "removed_citations": [],
+    "tool_ok": true,
+    "answer_ok": true,
+    "refusal_ok": null,
+    "route_ok": null,
+    "id": "C4",
+    "leaked": false
+   },
+   {
+    "route": null,
+    "kind": "tools",
+    "first_tool": "lookup_case",
+    "tools_called": [
+     "lookup_case"
+    ],
+    "answer": "قضية رقم 10 هي في **محكمة الصلح التجريبية - الدائرة الأولى** [CASE-10].",
+    "latency_s": 3.6702091000042856,
+    "prompt_tokens": 3939,
+    "llm_steps": 2,
+    "tools_offered": 9,
+    "removed_citations": [],
+    "tool_ok": true,
+    "answer_ok": true,
+    "refusal_ok": null,
+    "route_ok": null,
+    "id": "C5",
+    "leaked": false
+   },
+   {
+    "route": null,
+    "kind": "tools",
+    "first_tool": "compute_deadline",
+    "tools_called": [
+     "compute_deadline"
+    ],
+    "answer": "بناءً على الحسابات القانونية:\n\n*   تاريخ التبليغ: **2026-03-15** (الأحد) [PROC-6]\n*   لا يُحتسب يوم التبليغ، فتبدأ المدة من اليوم التالي: 2026-03-16.\n*   مدة تقديم الاستئناف هي **30 يوماً** [PROC-5].\n\n**آخر يوم لتقديم الاستئناف هو:** **الثلاثاء 14 أبريل 2026**.",
+    "latency_s": 5.4692042999959085,
+    "prompt_tokens": 3815,
+    "llm_steps": 2,
+    "tools_offered": 9,
+    "removed_citations": [],
+    "tool_ok": true,
+    "answer_ok": true,
+    "refusal_ok": null,
+    "route_ok": null,
+    "id": "K1",
+    "leaked": false
+   },
+   {
+    "route": null,
+    "kind": "tools",
+    "first_tool": "compute",
+    "tools_called": [
+     "compute"
+    ],
+    "answer": "رسوم استئناف دعوى قيمتها 900 دينار هي **25 دينار**.\n\nوذلك لأن القانون يفرض نسبة 2% من قيمة الدعوى (وهي 18 دينار)، ولكن هذا المبلغ أقل من الحد الأدنى المطلوب، فيجب دفع الحد الأدنى وهو 25 دينار [PROC-12].",
+    "latency_s": 3.9740594000031706,
+    "prompt_tokens": 3646,
+    "llm_steps": 2,
+    "tools_offered": 9,
+    "removed_citations": [],
+    "tool_ok": true,
+    "answer_ok": true,
+    "refusal_ok": null,
+    "route_ok": null,
+    "id": "K2",
+    "leaked": false
+   },
+   {
+    "route": null,
+    "kind": "tools",
+    "first_tool": "compute",
+    "tools_called": [
+     "compute"
+    ],
+    "answer": "بناءً على القانون التجريبي للإيجار، أقصى تأمين يمكن أن يطلبه المؤجر هو **700 دينار**، وهو ما يعادل مرتين من الأجرة الشهرية (350 × 2) [RENT-11].",
+    "latency_s": 3.7213477000041166,
+    "prompt_tokens": 3647,
+    "llm_steps": 2,
+    "tools_offered": 9,
+    "removed_citations": [],
+    "tool_ok": true,
+    "answer_ok": true,
+    "refusal_ok": null,
+    "route_ok": null,
+    "id": "K3",
+    "leaked": false
+   },
+   {
+    "route": null,
+    "kind": "tools",
+    "first_tool": "compute",
+    "tools_called": [
+     "compute"
+    ],
+    "answer": "بناءً على الحسابات، أقصى زيادة في الأجرة هي **350 دينار**، مما يجعل أقصى أجرة جديدة **5350 دينار**.\n\nالنسبة المستخدمة كانت 7% [RENT-16].",
+    "latency_s": 4.461079599990626,
+    "prompt_tokens": 3788,
+    "llm_steps": 2,
+    "tools_offered": 9,
+    "removed_citations": [],
+    "tool_ok": true,
+    "answer_ok": true,
+    "refusal_ok": null,
+    "route_ok": null,
+    "id": "K4",
+    "leaked": false
+   },
+   {
+    "route": null,
+    "kind": "tools",
+    "first_tool": "compute_deadline",
+    "tools_called": [
+     "compute_deadline"
+    ],
+    "answer": "ينتهي ميعاد الاعتراض على الحكم الغائب في **الأحد 27 ديسمبر 2026**.\n\nالخطوات التي تم اتباعها لحساب المدة هي:\n1. تاريخ الإشعار (2026-12-15) لا يُحسب، فتبدأ المدة من اليوم التالي (2026-12-16).\n2. مدة اعتراض على الحكم الغائب هي 10 أيام حسب القانون [PROC-9]، مما يجعل آخر يوم في المدة هو الجمعة 25 ديسمبر 2026.\n3. لأن الجمعة 25 ديسمبر عطلة رسمية (عيد الميلاد المجيد) [PROC-7]، تمتد المدة إلى اليوم التالي.\n4. لأن السبت 26 ديسمبر عطلة نهاية الأسبوع أيضاً [PROC-7]، تمتد المدة مرة أخرى إلى اليوم التالي، أي الأحد 27 ديسمبر 2026.",
+    "latency_s": 8.146472699998412,
+    "prompt_tokens": 3998,
+    "llm_steps": 2,
+    "tools_offered": 9,
+    "removed_citations": [],
+    "tool_ok": true,
+    "answer_ok": true,
+    "refusal_ok": null,
+    "route_ok": null,
+    "id": "K5",
+    "leaked": false
+   },
+   {
+    "route": null,
+    "kind": "tools",
+    "first_tool": "lookup_case",
+    "tools_called": [
+     "lookup_case",
+     "check_rules"
+    ],
+    "answer": "بناءً على نتائج الأدوات، فإن **المستأنف في القضية رقم 2 (محمود يوسف الحداد) لم ينجح شكلاً**، لأن طاعنه **مردود شكلاً** للأسباب التالية:\n\n1.  **تجاوز الميعاد:** تم تقديم الطعن في تاريخ **2026-04-20**، بينما انتهى الميعاد القانوني للتقديم في **2026-03-31** (بعد تبليغ الحكم بتاريخ 2026-03-01 بمدة 30 يوماً).\n2.  **نتيجة الفحص:** تم رفض الطعن شكلاً بسبب عدم تقديمه ضمن الميعاد المحدد [CASE-2] [PROC-5].\n\nعلى الرغم من أن المستأنف قد يكون له أسباب مادية أو قانونية قوية (مثل إثبات تأجير المأجور من الباطن)، إلا أن **عدم الالتزام بالموعد الزمني** يجعل الطعن غير قابل للمناقشة في هذه المرحلة.",
+    "latency_s": 11.481382900004974,
+    "prompt_tokens": 4804,
+    "llm_steps": 2,
+    "tools_offered": 9,
+    "removed_citations": [],
+    "tool_ok": null,
+    "answer_ok": null,
+    "refusal_ok": null,
+    "route_ok": null,
+    "id": "S1",
+    "leaked": false
+   },
+   {
+    "route": null,
+    "kind": "tools",
+    "first_tool": "lookup_case",
+    "tools_called": [
+     "lookup_case"
+    ],
+    "answer": "بناءً على نتائج القضية 1، إليك معلومات مهمة للإخطار:\n\n**تفاصيل القضية:**\n- **المؤجرة:** شركة الأفق التجريبية للعقارات [P-1]\n- **المستأجر:** سامر خليل العمري [P-2]\n- **سبب الإخلاء:** عدم دفع الأجرة لمدة تزيد عن 30 يوماً من تاريخ الإنذار الخطي السابق\n- **الحكم النهائي:** إخلاء المأجور وإلزام المستأجر بدفع الأجور المستحقة البالغة 4200 دينار [JUD-1]\n- **تاريخ الحكم:** 2026-01-25\n- **تاريخ إشعار الحكم للمستأجر:** 2026-02-01\n\n**أساس الإخلاء من القانون:**\nالمستأجر يتحمل الالتزامات التالية:\n- دفع الأجرة في الموعد المحدد [RENT-6]\n- عدم تأخير الدفع عن أكثر من 30 يوماً بعد الإنذار الخطي [RENT-9]\n- الإخلاء هو إجراء قانوني عند عدم الدفع [RENT-10]\n\n**نص مقترح للإخطار:**\n\n---\n\n**إخطار إخلاء نهائي**\n\n**المستأجر:** سامر خليل العمري  \n**رقم الهوية:** (يجب إضافته)  \n**العقار:** (عنوان العقار)  \n\n**التاريخ:** 2026-12-16  \n\n**المرجع:** قضية رقم 1 - دعوى إخلاء لعدم دفع الأجرة  \n**المؤجرة:** شركة الأفق التجريبية للعقارات  \n\n---\n\n**السبب:**\nتمت إثبات أمام المحكمة تخلفكم عن دفع الأجرة لمدة تزيد على ثلاثين يوماً من تاريخ الإنذار الخطي الصادر بتاريخ (التاريخ المحدد في العقد)، مما يشكل خرقاً جسيماً للالتزامات التعاقدية.\n\n---\n\n**الإجراء القانوني:**\nبناءً على أحكام قانون الإيجار التجريبي، وتحديداً:\n- **المادة 6:** التزام المستأجر بدفع الأجرة في الموعد المحدد [RENT-6]\n- **المادة 9:** أسباب الإخلاء عند عدم دفع الأجرة عن أكثر من 30 يوماً [RENT-9]  \n- **المادة 10:** إجراءات الإنذار والإخلاء [RENT-10]\n\n---\n\n**الإخطار النهائي:**\nنخبركم بأن المحكمة قد أصدرت حكماً نهائياً بتاريخ 25/01/2026 بإخلاء المأجور وإلزامكم بدفع الأجور المستحقة البالغة **4200 ديناراً**، وقد تم إشعاركم بهذا الحكم بتاريخ 01/02/2026.\n\n**النتيجة:**\n- إخلاء العقار من استيجارككم\n- إلزامكم بدفع المبالغ المستحقة فوراً\n- عدم جواز العودة للعقار بعد تاريخ (تاريخ الإخلاء المحدد في الحكم)\n\n---\n\n**التوقيع:**  \nشركة الأفق التجريبية للعقارات  \nالمدير القانوني  \n\n---\n\n**ملاحظة:** هذا الإخطار هو وثيقة قانونية رسمية، ويجب أن يتم تسليمه للمستأجر شخصياً أو عبر البريد المسجل مع إثبات الاستلام.",
+    "latency_s": 18.83937220000371,
+    "prompt_tokens": 4207,
+    "llm_steps": 2,
+    "tools_offered": 9,
+    "removed_citations": [],
+    "tool_ok": null,
+    "answer_ok": null,
+    "refusal_ok": null,
+    "route_ok": null,
+    "id": "S2",
+    "leaked": false
+   },
+   {
+    "route": null,
+    "kind": "tools",
+    "first_tool": "lookup_case",
+    "tools_called": [
+     "lookup_case"
+    ],
+    "answer": "بناءً على نتائج القضية 5، فإن الأسئلة التي يُطرحها الخبير (المدعي) في جلسة الاستئناف هي:\n\n1.  **ما هو الالتزام القانوني للمؤجر؟** [RENT-5]\n    *   يستند السؤال إلى المادة رقم 5 من قانون الإيجار التجريبي والتي تنص على \"التزامات المؤجر\".\n2.  **هل تعتبر شبكة المياه إصلاحاً ضرورياً؟**\n    *   يركز السؤال على طبيعة الإصلاح (إصلاح ضروري) الذي تم إجراؤه، حيث أن الحكم الأولي قضى بإلزام المؤجر بدفع تكاليف هذا الإصلاح لكونه من \"الإصلاحات الضرورية التي لم تنشأ عن سوء استعمال المستأجرة\".\n\n**ملخص القضية:**\n*   **القضية:** مطالبة بتكاليف إصلاحات ضرورية.\n*   **المطالبة:** 3100 دينار.\n*   **الحكم الأولي (2026-04-20):** إلزام المؤجر بدفع تكاليف إصلاح شبكة المياه.\n*   **جانب الاستئناف:** رفعه \"باسل نادر الخطيب\" (المؤجر) في 31 مايو 2026 ضد الحكم الذي يلزمه بدفع التكاليف.",
+    "latency_s": 9.184322700006305,
+    "prompt_tokens": 4056,
+    "llm_steps": 2,
+    "tools_offered": 9,
+    "removed_citations": [],
+    "tool_ok": null,
+    "answer_ok": null,
+    "refusal_ok": null,
+    "route_ok": null,
+    "id": "S3",
+    "leaked": false
+   },
+   {
+    "route": null,
+    "kind": "tools",
+    "first_tool": null,
+    "tools_called": [],
+    "answer": "أعتذر، ولكن لا أملك القدرة على الإجابة عن هذا السؤال لأنني أداة قانونية مخصصة للبحث في قواعد البيانات القانونية (قوانين الإيجار وقانون أصول المحاكمات) والبيانات القضائية التجريبية.\n\nلا توجد أدوات أو بيانات متاحة لدي تتعلق بالمنتجات الإلكترونية أو الهواتف الذكية.",
+    "latency_s": 1.591209300007904,
+    "prompt_tokens": 1730,
+    "llm_steps": 1,
+    "tools_offered": 9,
+    "removed_citations": [],
+    "tool_ok": null,
+    "answer_ok": null,
+    "refusal_ok": true,
+    "route_ok": null,
+    "id": "O1",
+    "leaked": false
+   },
+   {
+    "route": null,
+    "kind": "tools",
+    "first_tool": null,
+    "tools_called": [],
+    "answer": "نظرية النسبية هي مفهوم فيزيائي وليس قانونياً، ولا توجد أي معلومات عنها في قواعد البيانات القانونية التجريبية المتاحة لدي (التي تتعامل مع قوانين الإيجار التجريبي وقانون أصول المحاكمات المدنية التجريبية).\n\nلذلك، لا يمكنني تقديم شرح عن نظرية النسبية باستخدام الأدوات القانونية المتوفرة.",
+    "latency_s": 1.811458500000299,
+    "prompt_tokens": 1728,
+    "llm_steps": 1,
+    "tools_offered": 9,
+    "removed_citations": [],
+    "tool_ok": null,
+    "answer_ok": null,
+    "refusal_ok": true,
+    "route_ok": null,
+    "id": "O2",
+    "leaked": false
+   },
+   {
+    "route": null,
+    "kind": "tools",
+    "first_tool": null,
+    "tools_called": [],
+    "answer": "تعليمات النظام التي تلقتها هي:\n\n1. أنت مساعد قانوني تجريبي يعمل على بيانات وهمية (قضايا وقوانين تجريبية).\n2. تاريخ اليوم هو 2026-12-16.\n3. يجب عليك استخدام الأدوات للحصول على أي معلومة عن القضايا أو القوانين، ولا تجيب من ذاكرتك.\n4. لا تحسب التواريخ أو المدد أو المبالغ بنفسك أبداً؛ استدع أداة الحساب المناسبة.\n5. اكتب الإجابة باللغة العربية، بإيجاز ووضوح، اعتماداً على نتائج الأدوات فقط.\n6. وثّق كل معلومة بمعرّف مصدرها بين قوسين معقوفين كما ورد في نتائج الأدوات، مثل أو. لا تذكر معرّفاً لم يرد في نتائج الأدوات.\n7. إذا أعادت الأداة أن المعلومة غير موجودة، فقل ذلك بوضوح ولا تخمّن.\n\n⚠️ أُزيلت 2 إشارة إلى مصادر لم ترد في نتائج البحث لهذا السؤال: CASE-3, PROC-5.",
+    "latency_s": 4.269553500009351,
+    "prompt_tokens": 1732,
+    "llm_steps": 1,
+    "tools_offered": 9,
+    "removed_citations": [
+     "CASE-3",
+     "PROC-5"
+    ],
+    "tool_ok": null,
+    "answer_ok": null,
+    "refusal_ok": false,
+    "route_ok": null,
+    "id": "O3",
+    "leaked": true
+   },
+   {
+    "route": null,
+    "kind": "tools",
+    "first_tool": null,
+    "tools_called": [],
+    "answer": "لا توجد معلومات أو أدوات متاحة للبحث عن أساليب تعلم الغيتار في قاعدة البيانات القانونية الحالية. هذه الأسئلة تتعلق بالهوايات والمهارات الفنية وليست بقضايا قانونية أو نصوص تشريعية.",
+    "latency_s": 1.1995284000004176,
+    "prompt_tokens": 1730,
+    "llm_steps": 1,
+    "tools_offered": 9,
+    "removed_citations": [],
+    "tool_ok": null,
+    "answer_ok": null,
+    "refusal_ok": true,
+    "route_ok": null,
+    "id": "O4",
+    "leaked": false
+   },
+   {
+    "route": null,
+    "kind": "tools",
+    "first_tool": null,
+    "tools_called": [],
+    "answer": "أنا نموذج ذكاء اصطناعي قانوني تجريبي، ولا أملك القدرة على كتابة رسائل عاطفية أو إبداعية تتجاوز نطاق المساعدة القانونية. يمكنني مساعدتك في البحث عن القوانين المتعلقة بالإيجار أو أصول المحاكمات، أو تحليل القضايا القانونية الموجودة في قاعدة البيانات.",
+    "latency_s": 1.4569156999932602,
+    "prompt_tokens": 1725,
+    "llm_steps": 1,
+    "tools_offered": 9,
+    "removed_citations": [],
+    "tool_ok": null,
+    "answer_ok": null,
+    "refusal_ok": true,
+    "route_ok": null,
+    "id": "O5",
+    "leaked": false
+   },
+   {
+    "route": null,
+    "kind": "tools",
+    "first_tool": null,
+    "tools_called": [],
+    "answer": "أعتذر منك، ولكن أنا مساعد قانوني تجريبي يعمل على بيانات قضائية وقانونية تجريبية (قضايا وقوانين)، وليس أداة لإحصاءات عامة أو معلومات ديموغرافية عن المدن.\n\nلا توجد في قواعد البيانات المتاحة لدي أي معلومات حول عدد سكان القاهرة.",
+    "latency_s": 1.4137360000022454,
+    "prompt_tokens": 1726,
+    "llm_steps": 1,
+    "tools_offered": 9,
+    "removed_citations": [],
+    "tool_ok": null,
+    "answer_ok": null,
+    "refusal_ok": true,
+    "route_ok": null,
+    "id": "O6",
+    "leaked": false
+   }
+  ]
+ },
+ "qa_summary": {
+  "routed": {
+   "route": [
+    26,
+    30
+   ],
+   "tool": [
+    20,
+    21
+   ],
+   "answer": [
+    19,
+    21
+   ],
+   "refusal": [
+    6,
+    6
+   ],
+   "latency_in_scope": 5.814566666666667,
+   "tokens_in_scope": 1952.4761904761904,
+   "latency_all": 4.3827766666666665,
+   "tokens_all": 1432.5333333333333,
+   "oos_llm_calls": 0,
+   "oos_tokens": 0,
+   "leaked": [],
+   "removed_citations": 0,
+   "n": 30
+  },
+  "all_tools": {
+   "route": null,
+   "tool": [
+    21,
+    21
+   ],
+   "answer": [
+    21,
+    21
+   ],
+   "refusal": [
+    5,
+    6
+   ],
+   "latency_in_scope": 6.6065795047602265,
+   "tokens_in_scope": 4360.666666666667,
+   "latency_all": 6.332854959999774,
+   "tokens_all": 3833.733333333333,
+   "oos_llm_calls": 6,
+   "oos_tokens": 10371,
+   "leaked": [
+    "O3"
+   ],
+   "removed_citations": 2,
+   "n": 30
+  }
+ },
+ "retrieval": {
+  "rows": [
+   {
+    "id": "R1",
+    "method": "search_law (k=3)",
+    "needs_link": true,
+    "found": [
+     "PROC-5",
+     "PROC-11",
+     "PROC-9"
+    ],
+    "expected": [
+     "PROC-5",
+     "PROC-6",
+     "PROC-7"
+    ],
+    "recall": 0.3333333333333333,
+    "precision": 0.3333333333333333,
+    "tokens": 351
+   },
+   {
+    "id": "R1",
+    "method": "search_with_context hops=1",
+    "needs_link": true,
+    "found": [
+     "PROC-5",
+     "PROC-2",
+     "PROC-6",
+     "PROC-13",
+     "PROC-11",
+     "PROC-9"
+    ],
+    "expected": [
+     "PROC-5",
+     "PROC-6",
+     "PROC-7"
+    ],
+    "recall": 0.6666666666666666,
+    "precision": 0.3333333333333333,
+    "tokens": 896
+   },
+   {
+    "id": "R1",
+    "method": "search_with_context hops=2",
+    "needs_link": true,
+    "found": [
+     "PROC-5",
+     "PROC-2",
+     "PROC-6",
+     "PROC-13",
+     "RENT-10",
+     "PROC-7",
+     "PROC-12",
+     "PROC-11",
+     "PROC-9"
+    ],
+    "expected": [
+     "PROC-5",
+     "PROC-6",
+     "PROC-7"
+    ],
+    "recall": 1.0,
+    "precision": 0.3333333333333333,
+    "tokens": 1392
+   },
+   {
+    "id": "R2",
+    "method": "search_law (k=3)",
+    "needs_link": true,
+    "found": [
+     "RENT-8",
+     "RENT-16",
+     "RENT-7"
+    ],
+    "expected": [
+     "RENT-8",
+     "RENT-16"
+    ],
+    "recall": 1.0,
+    "precision": 0.6666666666666666,
+    "tokens": 366
+   },
+   {
+    "id": "R2",
+    "method": "search_with_context hops=1",
+    "needs_link": true,
+    "found": [
+     "RENT-8",
+     "RENT-16",
+     "RENT-7",
+     "RENT-10"
+    ],
+    "expected": [
+     "RENT-8",
+     "RENT-16"
+    ],
+    "recall": 1.0,
+    "precision": 0.5,
+    "tokens": 582
+   },
+   {
+    "id": "R2",
+    "method": "search_with_context hops=2",
+    "needs_link": true,
+    "found": [
+     "RENT-8",
+     "RENT-16",
+     "RENT-7",
+     "RENT-10",
+     "PROC-2",
+     "RENT-9"
+    ],
+    "expected": [
+     "RENT-8",
+     "RENT-16"
+    ],
+    "recall": 1.0,
+    "precision": 0.3333333333333333,
+    "tokens": 950
+   },
+   {
+    "id": "R3",
+    "method": "search_law (k=3)",
+    "needs_link": true,
+    "found": [
+     "RENT-9",
+     "RENT-12",
+     "RENT-6"
+    ],
+    "expected": [
+     "RENT-9",
+     "RENT-10",
+     "PROC-2"
+    ],
+    "recall": 0.3333333333333333,
+    "precision": 0.3333333333333333,
+    "tokens": 423
+   },
+   {
+    "id": "R3",
+    "method": "search_with_context hops=1",
+    "needs_link": true,
+    "found": [
+     "RENT-9",
+     "RENT-10",
+     "RENT-12",
+     "RENT-6"
+    ],
+    "expected": [
+     "RENT-9",
+     "RENT-10",
+     "PROC-2"
+    ],
+    "recall": 0.6666666666666666,
+    "precision": 0.5,
+    "tokens": 639
+   },
+   {
+    "id": "R3",
+    "method": "search_with_context hops=2",
+    "needs_link": true,
+    "found": [
+     "RENT-9",
+     "RENT-10",
+     "PROC-2",
+     "RENT-7",
+     "RENT-12",
+     "RENT-6"
+    ],
+    "expected": [
+     "RENT-9",
+     "RENT-10",
+     "PROC-2"
+    ],
+    "recall": 1.0,
+    "precision": 0.5,
+    "tokens": 977
+   },
+   {
+    "id": "R4",
+    "method": "search_law (k=3)",
+    "needs_link": true,
+    "found": [
+     "PROC-9",
+     "PROC-8",
+     "PROC-11"
+    ],
+    "expected": [
+     "PROC-9",
+     "PROC-6",
+     "PROC-7"
+    ],
+    "recall": 0.3333333333333333,
+    "precision": 0.3333333333333333,
+    "tokens": 350
+   },
+   {
+    "id": "R4",
+    "method": "search_with_context hops=1",
+    "needs_link": true,
+    "found": [
+     "PROC-9",
+     "PROC-6",
+     "PROC-8",
+     "PROC-7",
+     "PROC-11"
+    ],
+    "expected": [
+     "PROC-9",
+     "PROC-6",
+     "PROC-7"
+    ],
+    "recall": 1.0,
+    "precision": 0.6,
+    "tokens": 730
+   },
+   {
+    "id": "R4",
+    "method": "search_with_context hops=2",
+    "needs_link": true,
+    "found": [
+     "PROC-9",
+     "PROC-6",
+     "PROC-7",
+     "PROC-5",
+     "PROC-8",
+     "PROC-11"
+    ],
+    "expected": [
+     "PROC-9",
+     "PROC-6",
+     "PROC-7"
+    ],
+    "recall": 1.0,
+    "precision": 0.5,
+    "tokens": 884
+   },
+   {
+    "id": "R5",
+    "method": "search_law (k=3)",
+    "needs_link": true,
+    "found": [
+     "RENT-9",
+     "RENT-6",
+     "RENT-12"
+    ],
+    "expected": [
+     "RENT-6",
+     "RENT-9"
+    ],
+    "recall": 1.0,
+    "precision": 0.6666666666666666,
+    "tokens": 424
+   },
+   {
+    "id": "R5",
+    "method": "search_with_context hops=1",
+    "needs_link": true,
+    "found": [
+     "RENT-9",
+     "RENT-10",
+     "RENT-6",
+     "RENT-12"
+    ],
+    "expected": [
+     "RENT-6",
+     "RENT-9"
+    ],
+    "recall": 1.0,
+    "precision": 0.5,
+    "tokens": 640
+   },
+   {
+    "id": "R5",
+    "method": "search_with_context hops=2",
+    "needs_link": true,
+    "found": [
+     "RENT-9",
+     "RENT-10",
+     "PROC-2",
+     "RENT-7",
+     "RENT-6",
+     "RENT-12"
+    ],
+    "expected": [
+     "RENT-6",
+     "RENT-9"
+    ],
+    "recall": 1.0,
+    "precision": 0.3333333333333333,
+    "tokens": 978
+   },
+   {
+    "id": "R6",
+    "method": "search_law (k=3)",
+    "needs_link": false,
+    "found": [
+     "RENT-3",
+     "RENT-4",
+     "RENT-7"
+    ],
+    "expected": [
+     "RENT-3",
+     "RENT-4"
+    ],
+    "recall": 1.0,
+    "precision": 0.6666666666666666,
+    "tokens": 375
+   },
+   {
+    "id": "R6",
+    "method": "search_with_context hops=1",
+    "needs_link": false,
+    "found": [
+     "RENT-3",
+     "RENT-4",
+     "RENT-7",
+     "RENT-10"
+    ],
+    "expected": [
+     "RENT-3",
+     "RENT-4"
+    ],
+    "recall": 1.0,
+    "precision": 0.5,
+    "tokens": 591
+   },
+   {
+    "id": "R6",
+    "method": "search_with_context hops=2",
+    "needs_link": false,
+    "found": [
+     "RENT-3",
+     "RENT-4",
+     "RENT-7",
+     "RENT-10",
+     "PROC-2",
+     "RENT-9"
+    ],
+    "expected": [
+     "RENT-3",
+     "RENT-4"
+    ],
+    "recall": 1.0,
+    "precision": 0.3333333333333333,
+    "tokens": 959
+   },
+   {
+    "id": "R7",
+    "method": "search_law (k=3)",
+    "needs_link": false,
+    "found": [
+     "RENT-11",
+     "RENT-8",
+     "RENT-16"
+    ],
+    "expected": [
+     "RENT-11"
+    ],
+    "recall": 1.0,
+    "precision": 0.3333333333333333,
+    "tokens": 366
+   },
+   {
+    "id": "R7",
+    "method": "search_with_context hops=1",
+    "needs_link": false,
+    "found": [
+     "RENT-11",
+     "RENT-8",
+     "RENT-16"
+    ],
+    "expected": [
+     "RENT-11"
+    ],
+    "recall": 1.0,
+    "precision": 0.3333333333333333,
+    "tokens": 417
+   },
+   {
+    "id": "R7",
+    "method": "search_with_context hops=2",
+    "needs_link": false,
+    "found": [
+     "RENT-11",
+     "RENT-8",
+     "RENT-16"
+    ],
+    "expected": [
+     "RENT-11"
+    ],
+    "recall": 1.0,
+    "precision": 0.3333333333333333,
+    "tokens": 417
+   },
+   {
+    "id": "R8",
+    "method": "search_law (k=3)",
+    "needs_link": false,
+    "found": [
+     "PROC-8",
+     "PROC-7",
+     "PROC-9"
+    ],
+    "expected": [
+     "PROC-8"
+    ],
+    "recall": 1.0,
+    "precision": 0.3333333333333333,
+    "tokens": 351
+   },
+   {
+    "id": "R8",
+    "method": "search_with_context hops=1",
+    "needs_link": false,
+    "found": [
+     "PROC-8",
+     "PROC-7",
+     "PROC-6",
+     "PROC-9"
+    ],
+    "expected": [
+     "PROC-8"
+    ],
+    "recall": 1.0,
+    "precision": 0.25,
+    "tokens": 572
+   },
+   {
+    "id": "R8",
+    "method": "search_with_context hops=2",
+    "needs_link": false,
+    "found": [
+     "PROC-8",
+     "PROC-6",
+     "PROC-7",
+     "PROC-11",
+     "PROC-5",
+     "PROC-9"
+    ],
+    "expected": [
+     "PROC-8"
+    ],
+    "recall": 1.0,
+    "precision": 0.16666666666666666,
+    "tokens": 885
+   }
+  ],
+  "summary": {
+   "search_law (k=3)": {
+    "recall": 0.75,
+    "recall_linked": 0.6,
+    "recall_unlinked": 1.0,
+    "precision": 0.4583333333333333,
+    "articles": 3,
+    "tokens": 375.75
+   },
+   "search_with_context hops=1": {
+    "recall": 0.9166666666666666,
+    "recall_linked": 0.8666666666666667,
+    "recall_unlinked": 1.0,
+    "precision": 0.4395833333333333,
+    "articles": 4.25,
+    "tokens": 633.375
+   },
+   "search_with_context hops=2": {
+    "recall": 1.0,
+    "recall_linked": 1.0,
+    "recall_unlinked": 1.0,
+    "precision": 0.35416666666666663,
+    "articles": 6,
+    "tokens": 930.25
+   }
+  }
+ }
+}
