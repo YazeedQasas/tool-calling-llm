@@ -66,4 +66,7 @@ def lookup_case(case_id) -> dict:
     case["appeal"] = appeal
     case["cited_articles"] = [article_brief(a) for a in cited]
     case["prior_judgments"] = judgments
-    return {"found": True, "case": case, "source_ids": [cid, *judgment_ids, *cited]}
+    party_ids = [p["id"] for p in case["parties"]]
+    if appeal and appeal["appellant_party_id"] not in party_ids:
+        party_ids.append(appeal["appellant_party_id"])
+    return {"found": True, "case": case, "source_ids": [cid, *judgment_ids, *cited, *party_ids]}

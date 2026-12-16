@@ -59,7 +59,7 @@ def test_lookup_case_contents():
 
 def test_lookup_case_source_ids():
     r = lookup_case(1)
-    assert r["source_ids"] == ["CASE-1", "JUD-1", "RENT-6", "RENT-9", "RENT-10"]
+    assert r["source_ids"] == ["CASE-1", "JUD-1", "RENT-6", "RENT-9", "RENT-10", "P-1", "P-2"]
 
 
 def test_lookup_case_without_judgment():

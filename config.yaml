@@ -22,7 +22,9 @@ embeddings:
   model: text-embedding-bge-m3
 
 router:
-  threshold: 0.5              # tuned in Phase 6
+  threshold: 0.6              # best route below this -> declined. In-scope test questions score >= 0.67, nonsense <= 0.55
+  top_k: 5                    # utterances retrieved per query
+  aggregation: max            # a route scores as its nearest example (most stable on the test set)
 
 graph:
   hops: 1

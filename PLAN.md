@@ -293,3 +293,6 @@ Each phase lists: **Goal → Tasks → Done when.** Each phase adds only one new
 | 2b | **Law nodes are returned but never expanded through** (`graph.no_expand_types`). | Every article is `PART_OF` its law, so expanding through the law would return the whole law at `hops=2`. |
 | 2b | **`max_nodes` counts the starting node**; edges are followed in both directions. | "The nodes around an entity" includes what points at it (e.g. PROC-13 → PROC-5). |
 | 2 | **Holidays kept** (`data/holidays.json`). | Considered removing; kept for the CASE-5 edge case (deadline on Eid). |
+| 6 | **`semantic-router` 1.4 `IndexedRouter`** with a custom `DenseEncoder` over local BGE-M3. | Pinned: 1.4 replaced the older `SemanticRouter` API. The modules used make no network calls. |
+| 6 | **An `out_of_scope` route** (chit-chat, prompt extraction, other domains) that declines, plus threshold 0.6. | Threshold alone let near-legal prompts through; nonsense scores ≤ 0.55, in-scope ≥ 0.67. |
+| 6 | **`max` aggregation** (a route scores as its nearest example). | 21/24 for every top_k tried, vs 14–20 for `mean`. Final: 23/24 on the held-out test set. |

@@ -66,7 +66,7 @@ def test_loop_runs_tool_and_returns_answer(fake):
     assert r.answer == "القضية قيد النظر [CASE-3]" and r.stopped == "answered" and r.steps == 2
     assert [(t.name, t.arguments) for t in r.tool_calls] == [("lookup_case", {"case_id": "3"})]
     assert r.tool_calls[0].result["case"]["status"] == "pending" and r.tool_calls[0].duration_ms >= 0
-    assert r.source_ids == ["CASE-3", "RENT-11"]
+    assert r.source_ids == ["CASE-3", "RENT-11", "P-5", "P-6"]
     assert (r.prompt_tokens, r.completion_tokens) == (300, 30)
 
     # the tool result went back to the model, linked to its call id
