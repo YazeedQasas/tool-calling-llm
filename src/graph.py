@@ -179,6 +179,66 @@ def get_neighbors(
             "truncated": truncated, "nodes": nodes, "edges": edges}
 
 
+def search_with_context(
+    query: str,
+    k: int | None = None,
+    hops: int | None = None,
+    max_nodes: int | None = None,
+    relation_types: list[str] | None = None,
+) -> dict:
+    """search_law for the top k articles, then expand each hit through the graph.
+
+    Graph additions inherit the score of the hit they were reached from, and
+    results are ranked by that score first and hop distance second, so each
+    hit is followed by the articles linked to it. Every result says whether
+    it came from the search or the graph, and if the graph, via which edge.
+    Only Article nodes are returned; `relation_types` defaults to config
+    `graph.context_relation_types`.
+    """
+    from src.tools.law import article_record, search_law  # avoids an import cycle
+
+    cfg = load_config()["graph"]
+    relation_types = relation_types or cfg["context_relation_types"]
+    hops = cfg["hops"] if hops is None else hops
+    plain = search_law(query, k)
+    if not plain["found"]:
+        return plain
+
+    # best[id] = (score, hop, rank of the hit it came from, BFS order, entry)
+    best: dict[str, tuple] = {}
+    for rank, hit in enumerate(plain["results"]):
+        best[hit["article_id"]] = (hit["score"], 0, rank, 0, hit | {"origin": "search", "hop": 0, "via": None})
+
+    for rank, hit in enumerate(plain["results"]):
+        nb = get_neighbors(hit["article_id"], hops=hops, max_nodes=max_nodes, relation_types=relation_types)
+        if not nb["found"]:
+            return nb | {"query": query}
+        for order, node in enumerate(nb["nodes"]):
+            if node["hop"] == 0 or node["type"] != "Article":
+                continue
+            old = best.get(node["id"])
+            if old is not None and old[4]["origin"] == "search":
+                continue  # a search hit stays a search hit
+            key = (-hit["score"], node["hop"], rank, order)
+            if old is not None and (-old[0], old[1], old[2], old[3]) <= key:
+                continue  # already reached from a better hit or by a shorter path
+            entry = article_record(node["id"]) | {
+                "origin": "graph", "hop": node["hop"], "score": None,
+                "expanded_from": hit["article_id"], "via": node["via"],
+            }
+            best[node["id"]] = (hit["score"], node["hop"], rank, order, entry)
+
+    ordered = sorted(best.values(), key=lambda t: (-t[0], t[1], t[2], t[3]))
+    results = [t[4] for t in ordered]
+    return {
+        "found": True, "query": query, "k": plain["k"], "hops": hops, "relation_types": relation_types,
+        "results": results,
+        "counts": {"search": sum(r["origin"] == "search" for r in results),
+                   "graph": sum(r["origin"] == "graph" for r in results)},
+        "source_ids": [r["article_id"] for r in results],
+    }
+
+
 # --- outputs --------------------------------------------------------------------
 
 def save_json(g: nx.MultiDiGraph, path: Path) -> None:

@@ -89,7 +89,7 @@
     {
       "id": "RENT-12", "law_id": "LAW-RENT", "number": 12, "title": "الإخلاء للحاجة الشخصية",
       "text": "يحق للمؤجر طلب إخلاء المأجور السكني إذا احتاجه لسكنه الشخصي أو لسكن أحد أصوله أو فروعه، شريطة إنذار المستأجر قبل ستة أشهر.",
-      "status": "repealed", "effective_from": "2020-01-01",
+      "status": "repealed", "effective_from": "2020-01-01", "repealed_on": "2022-01-01",
       "refers_to": [], "amended_by": [],
       "history": [
         {"date": "2020-01-01", "change": "النص الأصلي."},

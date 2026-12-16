@@ -32,6 +32,13 @@ graph:
   # PART_OF its law, so expanding through a Law would pull in the whole law at
   # hops=2 instead of the articles that are actually linked.
   no_expand_types: [Law]
+  # Edges search_with_context follows from each search hit. Article-to-article
+  # only by default: linked articles add legal context, case files add noise.
+  context_relation_types: [REFERS_TO, AMENDED_BY]
+
+search:
+  k: 3                        # default number of search_law hits
+  max_k: 10
 
 paths:
   data_dir: data
