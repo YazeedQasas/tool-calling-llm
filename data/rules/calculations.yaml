@@ -1,0 +1,26 @@
+# SYNTHETIC AND FICTIONAL DATA. Invented fee and amount rules for a software
+# demo, based on the fictional laws in laws.json. Not legal advice.
+# بيانات تجريبية وهمية لأغراض العرض فقط.
+
+currency: دينار
+
+appeal_fee:                 # رسم الاستئناف
+  rate: 0.02                # of the claim amount
+  minimum: 25
+  maximum: 500
+  source: PROC-12
+
+max_deposit:                # الحد الأقصى لمبلغ التأمين
+  months_of_rent: 2
+  source: RENT-11
+
+rent_increase:              # الحد الأقصى لزيادة الأجرة عند التجديد
+  # The rate that applies is the latest one whose start date is on or before
+  # the renewal date.
+  schedule:
+    - from: 2020-01-01
+      rate: 0.05
+      source: RENT-8
+    - from: 2023-07-01
+      rate: 0.07
+      source: RENT-16
