@@ -3,7 +3,8 @@
     python -m src.app "ما حالة القضية رقم 3؟"
 
 Pipeline: route (embeddings, no LLM) -> decline / stub / fixed workflow
-(admissibility) / tool loop with only the route's tools -> answer.
+(admissibility) / tool loop with only the route's tools -> verify citations
+-> answer.
 """
 
 from __future__ import annotations
@@ -14,6 +15,7 @@ from dataclasses import asdict, dataclass, field
 
 from src.llm import LoopResult, ToolCallLog, run_tool_loop
 from src.router import RouteDecision, route
+from src.tools.verify import verify_citations
 from src.workflows import admissibility
 
 
@@ -32,6 +34,8 @@ class Answer:
     completion_tokens: int = 0
     latency_ms: float = 0.0
     route_scores: dict[str, float] = field(default_factory=dict)
+    citations: list[str] = field(default_factory=list)          # valid citations in the final answer
+    removed_citations: list[str] = field(default_factory=list)  # unsupported, removed by verification
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -62,6 +66,12 @@ def answer(question: str) -> Answer:
     else:
         result = _from_loop(question, decision, run_tool_loop(question, tool_names=decision.tools))
 
+    if result.kind in ("tools", "workflow"):  # every model-written answer is checked
+        checked = verify_citations(result.answer, result.source_ids)
+        result.answer = checked["answer"]
+        result.citations = checked["valid"]
+        result.removed_citations = checked["removed"]
+
     result.latency_ms = round((time.perf_counter() - start) * 1000, 1)
     return result
 
@@ -72,4 +82,6 @@ if __name__ == "__main__":
     print(f"Route: {a.route or '-'} ({a.kind}, score {a.route_score})  tools offered: {a.tools_offered}")
     for t in a.tool_calls:
         print(f"  {t.name}({t.arguments}) {t.duration_ms:.0f}ms{' ERROR ' + t.error if t.error else ''}")
+    if a.removed_citations:
+        print(f"  Removed unsupported citations: {a.removed_citations}")
     print(f"\n{a.answer}\n\nSources: {a.source_ids}  |  {a.latency_ms / 1000:.1f}s, {a.prompt_tokens} prompt tokens")
