@@ -129,3 +129,67 @@
     @apply font-sans;
     }
 }
+/* --- thinking trace (after the affectUI "thinking" study) ------------------------------ */
+
+:root {
+    --thinking-accent: oklch(0.6 0.19 256);
+}
+
+.dark {
+    --thinking-accent: oklch(0.7 0.16 256);
+}
+
+/* text of the stage in progress: a soft highlight sweeping across it */
+.thinking-trace .shine {
+    background: linear-gradient(90deg,
+            var(--muted-foreground) 0%, var(--muted-foreground) 40%,
+            var(--foreground) 50%,
+            var(--muted-foreground) 60%, var(--muted-foreground) 100%);
+    background-size: 250% 100%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: thinking-shine 2.2s linear infinite;
+}
+
+@keyframes thinking-shine {
+    from { background-position: 100% 0; }
+    to { background-position: -150% 0; }
+}
+
+.thinking-trace .dot-grid > span {
+    border-radius: 1px;
+    background: var(--thinking-accent);
+}
+
+.thinking-trace .dot-grid.running > span {
+    animation: thinking-dot 1.2s ease-in-out infinite;
+}
+
+@keyframes thinking-dot {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.25; }
+}
+
+.thinking-trace .step-in {
+    animation: thinking-row-in 0.28s ease-out both;
+}
+
+.thinking-trace .chip-in {
+    animation: thinking-chip-in 0.24s ease-out both;
+}
+
+@keyframes thinking-row-in {
+    from { opacity: 0; transform: translateY(4px); }
+}
+
+@keyframes thinking-chip-in {
+    from { opacity: 0; transform: scale(0.96); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .thinking-trace .shine { animation: none; color: var(--foreground); background: none; }
+    .thinking-trace .dot-grid.running > span,
+    .thinking-trace .step-in,
+    .thinking-trace .chip-in { animation: none; }
+}

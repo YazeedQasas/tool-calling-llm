@@ -13,7 +13,7 @@ import sys
 import time
 from dataclasses import asdict, dataclass, field
 
-from src.llm import LoopResult, ToolCallLog, run_tool_loop
+from src.llm import EventFn, LoopResult, ToolCallLog, _noop, run_tool_loop
 from src.router import RouteDecision, route
 from src.tools.verify import verify_citations
 from src.workflows import admissibility
@@ -50,27 +50,35 @@ def _from_loop(question: str, decision: RouteDecision, loop: LoopResult, kind: s
     )
 
 
-def answer(question: str) -> Answer:
+def answer(question: str, on_event: EventFn | None = None) -> Answer:
+    """Answer one question. `on_event` receives progress events (see src.api /api/ask/stream)."""
     start = time.perf_counter()
+    emit = on_event or _noop
+    emit({"type": "route_start"})
     decision = route(question)
+    workflow = decision.kind == "tools" and decision.route == "admissibility"
+    emit({"type": "route_end", "route": decision.route, "score": decision.score,
+          "kind": "workflow" if workflow else decision.kind, "tools": [] if workflow else decision.tools})
 
     if decision.kind in ("decline", "stub"):  # fixed reply, no LLM call
         result = Answer(question=question, answer=decision.reply, kind=decision.kind, route=decision.route,
                         route_score=decision.score, route_scores=decision.scores)
-    elif decision.route == "admissibility":   # fixed workflow, not a free agent
-        wf = admissibility.run(question)
+    elif workflow:                            # admissibility: a fixed workflow, not a free agent
+        wf = admissibility.run(question, on_event=emit)
         result = Answer(question=question, answer=wf.answer, kind="workflow", route=decision.route,
                         route_score=decision.score, tools_offered=[], tool_calls=wf.tool_calls,
                         source_ids=wf.source_ids, llm_steps=wf.llm_steps, prompt_tokens=wf.prompt_tokens,
                         completion_tokens=wf.completion_tokens, route_scores=decision.scores)
     else:
-        result = _from_loop(question, decision, run_tool_loop(question, tool_names=decision.tools))
+        result = _from_loop(question, decision, run_tool_loop(question, tool_names=decision.tools, on_event=emit))
 
     if result.kind in ("tools", "workflow"):  # every model-written answer is checked
+        emit({"type": "verify_start"})
         checked = verify_citations(result.answer, result.source_ids)
         result.answer = checked["answer"]
         result.citations = checked["valid"]
         result.removed_citations = checked["removed"]
+        emit({"type": "verify_end", "valid": checked["valid"], "removed": checked["removed"]})
 
     result.latency_ms = round((time.perf_counter() - start) * 1000, 1)
     return result

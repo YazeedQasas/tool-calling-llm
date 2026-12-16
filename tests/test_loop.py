@@ -159,3 +159,13 @@ def test_smoke_deadline():
     r = run_tool_loop("تم تبليغ حكم في 2026-04-26، ما هو آخر موعد لتقديم الاستئناف؟")
     assert any(t.name == "compute_deadline" and t.arguments.get("start_date") == "2026-04-26" for t in r.tool_calls)
     assert "2026-05-31" in r.answer or "31" in r.answer
+
+
+def test_loop_reports_progress_events(fake):
+    fake(call("lookup_case", case_id="3"), answer("القضية رقم 3 [CASE-3]"))
+    events = []
+    run_tool_loop("ما حالة القضية رقم 3؟", tool_names=["lookup_case"], on_event=events.append)
+    assert [e["type"] for e in events] == ["llm_start", "llm_end", "tool_start", "tool_end", "llm_start", "llm_end"]
+    assert events[1]["tool_calls"] == 1 and events[5]["tool_calls"] == 0     # the last call wrote the answer
+    assert events[2]["arguments"] == {"case_id": "3"}
+    assert events[3]["found"] and "CASE-3" in events[3]["source_ids"] and "result" not in events[3]

@@ -96,3 +96,10 @@ def test_every_case_with_real_model(cid):
     from src.tools.rules import check_rules
     failed_sources = {c["source"] for c in check_rules(cid)["conditions"] if c["passed"] is False}
     assert failed_sources <= cited, (failed_sources, r.answer)
+
+
+def test_workflow_reports_progress_events(fake_writer):
+    events = []
+    run("هل استئناف القضية 2 مقبول شكلاً؟", on_event=events.append)
+    names = [e.get("name", e["type"]) for e in events if e["type"] != "tool_end"]
+    assert names == ["lookup_case", "compute_deadline", "check_rules", "llm_start", "llm_end"]

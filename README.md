@@ -78,7 +78,10 @@ extends a deadline falling on a holiday. Open `data/graph/graph.html` to explore
 python -m src.api                  # then open http://127.0.0.1:8000
 ```
 
-Ask a question, then open **Details** under the answer to see the route, the tools offered and called (with
+While the assistant works, the chat shows each stage live, the way ChatGPT and Claude do: the route it chose,
+each tool call with the sources it found, the model writing, and the citation check (the UI reads
+`POST /api/ask/stream`, one JSON event per line). When the answer arrives the trace folds into
+"Thought for Ns"; click it to open it again. Open **Details** under the answer to see the route, the tools offered and called (with
 arguments, timings and raw results), the sources, and any citation the check removed. `DEMO.md` has a
 five-question script for showing it live.
 

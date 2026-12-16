@@ -5,24 +5,46 @@
 GET  /api/health    is the local model / embedding server reachable?
 GET  /api/examples  demo questions
 POST /api/ask       {"question": "..."} -> answer + route, tool calls, sources
+POST /api/ask/stream  same, as NDJSON: one progress event per line while the
+                    assistant works, then {"type": "done", "result": <as /api/ask>}
 Listens on 127.0.0.1 only.
 """
 
 from __future__ import annotations
 
+import json
+import queue
+import threading
 import time
-from pathlib import Path
+from contextlib import asynccontextmanager
+from typing import Iterator
 
 from fastapi import FastAPI
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from src.app import answer
+from src.app import Answer, answer
 from src.config import ROOT, load_config
 from src.graph import get_graph
 
-app = FastAPI(title="Local legal assistant (demo)", docs_url="/api/docs", openapi_url="/api/openapi.json")
+def _warm_up() -> None:
+    """Build the router (embeds every example utterance, ~5 s) so the first question doesn't wait for it."""
+    try:
+        from src.router import get_router
+        get_router()
+    except Exception as e:  # embedding server down: the first question will build it (and report the error)
+        print(f"Router warm-up skipped: {e}")
+
+
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    threading.Thread(target=_warm_up, daemon=True).start()
+    yield
+
+
+app = FastAPI(title="Local legal assistant (demo)", docs_url="/api/docs", openapi_url="/api/openapi.json",
+              lifespan=lifespan)
 
 EXAMPLES = [
     {"label": "Case status", "q": "ما حالة القضية رقم 3؟"},
@@ -67,10 +89,7 @@ def examples() -> list[dict]:
     return EXAMPLES
 
 
-@app.post("/api/ask")
-def ask(body: Ask) -> dict:
-    start = time.perf_counter()
-    a = answer(body.question.strip())
+def _payload(a: Answer, start: float) -> dict:
     cited = set(a.citations)
     return {
         "question": a.question,
@@ -90,6 +109,52 @@ def ask(body: Ask) -> dict:
         "completion_tokens": a.completion_tokens,
         "latency_ms": round((time.perf_counter() - start) * 1000, 1),
     }
+
+
+@app.post("/api/ask")
+def ask(body: Ask) -> dict:
+    start = time.perf_counter()
+    return _payload(answer(body.question.strip()), start)
+
+
+_END = object()
+
+
+def ask_events(question: str) -> Iterator[dict]:
+    """Run the pipeline in a worker thread and yield its progress events as they happen.
+
+    Every event gets `t_ms` (time since the request started). tool_end events
+    also get `sources` (id, type, label) for the source chips. The last event is
+    {"type": "done", "result": ...} or {"type": "error", "message": ...}.
+    """
+    start = time.perf_counter()
+    events: queue.Queue = queue.Queue()
+
+    def on_event(e: dict) -> None:
+        if e["type"] == "tool_end":
+            e = {**e, "sources": [_source(s, set()) for s in e["source_ids"]]}
+        events.put({**e, "t_ms": round((time.perf_counter() - start) * 1000, 1)})
+
+    def work() -> None:
+        try:
+            result = _payload(answer(question, on_event=on_event), start)
+            events.put({"type": "done", "t_ms": result["latency_ms"], "result": result})
+        except Exception as e:  # report it to the client instead of a broken stream
+            events.put({"type": "error", "t_ms": round((time.perf_counter() - start) * 1000, 1),
+                        "message": f"{type(e).__name__}: {e}"})
+        finally:
+            events.put(_END)
+
+    threading.Thread(target=work, daemon=True).start()
+    while (e := events.get()) is not _END:
+        yield e
+
+
+@app.post("/api/ask/stream")
+def ask_stream(body: Ask) -> StreamingResponse:
+    lines = (json.dumps(e, ensure_ascii=False, default=str) + "\n" for e in ask_events(body.question.strip()))
+    return StreamingResponse(lines, media_type="application/x-ndjson",
+                             headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
 
 
 # --- the built UI (npm run build in ui/) -------------------------------------------------

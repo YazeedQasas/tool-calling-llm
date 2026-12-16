@@ -2,15 +2,22 @@ import { useEffect, useRef, useState } from "react"
 import { ArrowUp, Scale } from "lucide-react"
 
 import { AnswerCard } from "@/components/answer-card"
+import { ThinkingTrace } from "@/components/thinking-trace"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
-import { Skeleton } from "@/components/ui/skeleton"
 import { Textarea } from "@/components/ui/textarea"
-import { api, type AskResponse, type Example, type Health } from "@/lib/api"
+import { api, type AskResponse, type Example, type Health, type StreamEvent } from "@/lib/api"
 import { cn } from "@/lib/utils"
 
-type Turn = { id: number; question: string; response?: AskResponse; error?: string }
+type Turn = {
+  id: number
+  question: string
+  startedAt: number
+  events: StreamEvent[]
+  response?: AskResponse
+  error?: string
+}
 
 export default function App() {
   const [turns, setTurns] = useState<Turn[]>([])
@@ -33,11 +40,12 @@ export default function App() {
     const q = question.trim()
     if (!q || busy) return
     const id = Date.now()
-    setTurns((t) => [...t, { id, question: q }])
+    setTurns((t) => [...t, { id, question: q, startedAt: Date.now(), events: [] }])
     setInput("")
     setBusy(true)
+    const update = (f: (turn: Turn) => Turn) => setTurns((t) => t.map((x) => (x.id === id ? f(x) : x)))
     try {
-      const response = await api.ask(q)
+      const response = await api.askStream(q, (e) => update((x) => ({ ...x, events: [...x.events, e] })))
       setTurns((t) => t.map((x) => (x.id === id ? { ...x, response } : x)))
     } catch (e) {
       setTurns((t) => t.map((x) => (x.id === id ? { ...x, error: String(e) } : x)))
@@ -71,6 +79,14 @@ export default function App() {
                 {t.question}
               </div>
             </div>
+            {(t.events.length > 0 || !t.error) && (
+              <ThinkingTrace
+                events={t.events}
+                running={!t.response && !t.error}
+                startedAt={t.startedAt}
+                totalMs={t.response?.latency_ms}
+              />
+            )}
             {t.response ? (
               <AnswerCard data={t.response} />
             ) : t.error ? (
@@ -79,9 +95,7 @@ export default function App() {
                   Request failed: {t.error}. Is the backend running (python -m src.api) and LM Studio up?
                 </CardContent>
               </Card>
-            ) : (
-              <Thinking />
-            )}
+            ) : null}
           </div>
         ))}
         <div ref={bottom} />
@@ -180,18 +194,5 @@ function Welcome({ examples, onPick }: { examples: Example[]; onPick: (q: string
         ))}
       </div>
     </div>
-  )
-}
-
-function Thinking() {
-  return (
-    <Card className="py-4">
-      <CardContent className="space-y-2">
-        <p className="text-xs text-muted-foreground">Routing → calling tools → writing the answer on the local model…</p>
-        <Skeleton className="h-4 w-3/4" />
-        <Skeleton className="h-4 w-1/2" />
-        <Skeleton className="h-4 w-2/3" />
-      </CardContent>
-    </Card>
   )
 }

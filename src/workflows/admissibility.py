@@ -15,7 +15,7 @@ import time
 from dataclasses import dataclass, field
 
 from src import llm
-from src.llm import ToolCallLog, execute_tool
+from src.llm import EventFn, ToolCallLog, _noop, execute_tool, tool_end_event
 
 ORDINALS = {
     "الأولى": 1, "الاولى": 1, "الأول": 1, "الثانية": 2, "الثاني": 2, "الثالثة": 3, "الثالث": 3,
@@ -77,13 +77,16 @@ def _facts_for_writer(case: dict, rules: dict, deadline: dict | None) -> dict:
     }
 
 
-def run(question: str) -> WorkflowResult:
+def run(question: str, on_event: EventFn | None = None) -> WorkflowResult:
     start = time.perf_counter()
+    emit = on_event or _noop
     calls: list[ToolCallLog] = []
     sources: list[str] = []
 
     def step(name: str, **args) -> dict:
+        emit({"type": "tool_start", "name": name, "arguments": args})
         entry = execute_tool(name, args, allowed=None)
+        emit(tool_end_event(entry))
         calls.append(entry)
         for s in entry.result.get("source_ids", []):
             if s not in sources:
@@ -117,8 +120,10 @@ def run(question: str) -> WorkflowResult:
 
     # 4. the model writes the checklist from the results only, no tools
     facts = _facts_for_writer(case, rules, deadline)
+    emit({"type": "llm_start", "step": 1, "tools_offered": False})
     r = llm.chat([{"role": "system", "content": WRITER_PROMPT},
                   {"role": "user", "content": json.dumps(facts, ensure_ascii=False, indent=1)}])
+    emit({"type": "llm_end", "step": 1, "tool_calls": 0, "completion_tokens": r.completion_tokens or 0})
     header = (f"{VERDICT_ICON[rules['result']]} **النتيجة: {rules['result_ar']}** "
               f"— {case['title']} [{case['id']}]")
     if deadline:

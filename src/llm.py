@@ -18,7 +18,7 @@ import time
 from dataclasses import dataclass, field
 from datetime import date, datetime
 from functools import lru_cache
-from typing import Any
+from typing import Any, Callable
 
 from openai import OpenAI
 
@@ -116,6 +116,21 @@ SYSTEM_PROMPT = """أنت مساعد قانوني تجريبي يعمل على �
 5. إذا أعادت الأداة أن المعلومة غير موجودة، فقل ذلك بوضوح ولا تخمّن."""
 
 
+EventFn = Callable[[dict], None]
+
+
+def _noop(_: dict) -> None:
+    pass
+
+
+def tool_end_event(entry: "ToolCallLog") -> dict:
+    """The progress event sent after a tool call finishes (result itself is left out)."""
+    result = entry.result or {}
+    return {"type": "tool_end", "name": entry.name, "duration_ms": entry.duration_ms, "error": entry.error,
+            "found": result.get("found", True) if isinstance(result, dict) else True,
+            "source_ids": list(result.get("source_ids", [])) if isinstance(result, dict) else []}
+
+
 @dataclass
 class ToolCallLog:
     name: str
@@ -176,11 +191,16 @@ def run_tool_loop(
     max_steps: int | None = None,
     system: str | None = None,
     history: list[dict] | None = None,
+    on_event: EventFn | None = None,
 ) -> LoopResult:
     """Answer `question` using the named tools (default: all registered tools).
 
     The model may call tools for up to `max_steps` rounds; after that it is
     asked to answer from what it has, with no tools offered.
+
+    `on_event`, if given, receives progress events as they happen:
+    llm_start / llm_end around each model call, tool_start / tool_end around
+    each tool call.
     """
     from src.tools.registry import schemas
 
@@ -190,11 +210,15 @@ def run_tool_loop(
                 {"role": "user", "content": question}]
     out = LoopResult(answer="")
     start = time.perf_counter()
+    emit = on_event or _noop
 
     while True:
         final_round = out.steps >= max_steps
+        emit({"type": "llm_start", "step": out.steps + 1, "tools_offered": not final_round and bool(tools)})
         r = chat(messages, tools=None if final_round else tools)
         out.steps += 1
+        emit({"type": "llm_end", "step": out.steps, "tool_calls": 0 if final_round else len(r.tool_calls),
+              "completion_tokens": r.completion_tokens or 0})
         out.prompt_tokens += r.prompt_tokens or 0
         out.completion_tokens += r.completion_tokens or 0
         if not r.tool_calls or final_round:
@@ -209,7 +233,9 @@ def run_tool_loop(
                            for tc in r.tool_calls],
         })
         for tc in r.tool_calls:
+            emit({"type": "tool_start", "name": tc.name, "arguments": tc.arguments})
             entry = execute_tool(tc.name, tc.arguments, tool_names)
+            emit(tool_end_event(entry))
             out.tool_calls.append(entry)
             for sid in (entry.result or {}).get("source_ids", []):
                 if sid not in out.source_ids:
