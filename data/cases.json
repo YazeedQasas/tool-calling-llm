@@ -1,0 +1,188 @@
+{
+  "_note": "SYNTHETIC AND FICTIONAL DATA. All cases, people, companies and courts are invented for a software demo. Any resemblance to real persons or cases is coincidental. بيانات تجريبية وهمية لأغراض العرض فقط.",
+  "parties": [
+    {"id": "P-1", "name": "شركة الأفق التجريبية للعقارات", "type": "company"},
+    {"id": "P-2", "name": "سامر خليل العمري", "type": "individual"},
+    {"id": "P-3", "name": "ليلى حسن الزعبي", "type": "individual"},
+    {"id": "P-4", "name": "محمود يوسف الحداد", "type": "individual"},
+    {"id": "P-5", "name": "رنا إبراهيم الشامي", "type": "individual"},
+    {"id": "P-6", "name": "شركة النخيل التجريبية للتجارة", "type": "company"},
+    {"id": "P-7", "name": "عمر فؤاد الصالح", "type": "individual"},
+    {"id": "P-8", "name": "هالة ماجد السعدي", "type": "individual"},
+    {"id": "P-9", "name": "باسل نادر الخطيب", "type": "individual"},
+    {"id": "P-10", "name": "مؤسسة الريان التجريبية", "type": "company"},
+    {"id": "P-11", "name": "ديما وليد العلي", "type": "individual"},
+    {"id": "P-12", "name": "كريم سليم الناصر", "type": "individual"},
+    {"id": "P-13", "name": "نور عادل المصري", "type": "individual"},
+    {"id": "P-14", "name": "طارق جميل الأحمد", "type": "individual"},
+    {"id": "P-15", "name": "سلمى رائد البدوي", "type": "individual"},
+    {"id": "P-16", "name": "فادي منير العزام", "type": "individual"},
+    {"id": "P-17", "name": "شركة الجسر التجريبية للمقاولات", "type": "company"},
+    {"id": "P-18", "name": "يارا عصام الخوري", "type": "individual"},
+    {"id": "P-19", "name": "حسام زياد الرفاعي", "type": "individual"},
+    {"id": "P-20", "name": "جمعية السكان التجريبية", "type": "association"}
+  ],
+  "cases": [
+    {
+      "id": "CASE-1", "case_no": 1,
+      "title": "دعوى إخلاء لعدم دفع الأجرة",
+      "type": "eviction", "court": "محكمة الصلح التجريبية - الدائرة الأولى",
+      "status": "under_appeal", "status_ar": "قيد الاستئناف",
+      "claim_amount": 4200, "currency": "دينار",
+      "parties": [
+        {"party_id": "P-1", "role": "plaintiff", "role_ar": "مدعية (مؤجرة)"},
+        {"party_id": "P-2", "role": "defendant", "role_ar": "مدعى عليه (مستأجر)"}
+      ],
+      "filing_date": "2025-11-10", "judgment_date": "2026-01-25", "notification_date": "2026-02-01",
+      "judgment_summary": "الحكم بإخلاء المأجور وإلزام المستأجر بدفع الأجور المستحقة البالغة 4200 دينار.",
+      "cited_articles": ["RENT-6", "RENT-9", "RENT-10"],
+      "prior_judgments": ["JUD-1"],
+      "appeal": {"procedure_type": "appeal", "filed_date": "2026-02-22", "appellant_party_id": "P-2", "fee_paid": true, "grounds_stated": true}
+    },
+    {
+      "id": "CASE-2", "case_no": 2,
+      "title": "دعوى إخلاء بسبب التأجير من الباطن",
+      "type": "eviction", "court": "محكمة الصلح التجريبية - الدائرة الثانية",
+      "status": "under_appeal", "status_ar": "قيد الاستئناف",
+      "claim_amount": 6000, "currency": "دينار",
+      "parties": [
+        {"party_id": "P-3", "role": "plaintiff", "role_ar": "مدعية (مؤجرة)"},
+        {"party_id": "P-4", "role": "defendant", "role_ar": "مدعى عليه (مستأجر)"}
+      ],
+      "filing_date": "2025-12-01", "judgment_date": "2026-02-20", "notification_date": "2026-03-01",
+      "judgment_summary": "الحكم بإخلاء المأجور لثبوت تأجيره من الباطن دون موافقة خطية من المؤجرة.",
+      "cited_articles": ["RENT-9"],
+      "prior_judgments": ["JUD-2"],
+      "appeal": {"procedure_type": "appeal", "filed_date": "2026-04-20", "appellant_party_id": "P-4", "fee_paid": true, "grounds_stated": true}
+    },
+    {
+      "id": "CASE-3", "case_no": 3,
+      "title": "دعوى استرداد مبلغ التأمين",
+      "type": "deposit_refund", "court": "محكمة الصلح التجريبية - الدائرة الأولى",
+      "status": "pending", "status_ar": "قيد النظر",
+      "claim_amount": 1500, "currency": "دينار",
+      "parties": [
+        {"party_id": "P-5", "role": "plaintiff", "role_ar": "مدعية (مستأجرة سابقة)"},
+        {"party_id": "P-6", "role": "defendant", "role_ar": "مدعى عليها (مؤجرة)"}
+      ],
+      "filing_date": "2026-11-02", "judgment_date": null, "notification_date": null,
+      "next_hearing_date": "2027-01-12",
+      "judgment_summary": null,
+      "cited_articles": ["RENT-11"],
+      "prior_judgments": [],
+      "appeal": null
+    },
+    {
+      "id": "CASE-4", "case_no": 4,
+      "title": "نزاع حول زيادة الأجرة عند التجديد",
+      "type": "rent_increase", "court": "محكمة الصلح التجريبية - الدائرة الثالثة",
+      "status": "under_appeal", "status_ar": "قيد الاستئناف",
+      "claim_amount": 2400, "currency": "دينار",
+      "parties": [
+        {"party_id": "P-1", "role": "plaintiff", "role_ar": "مدعية (مؤجرة)"},
+        {"party_id": "P-7", "role": "defendant", "role_ar": "مدعى عليه (مستأجر)"}
+      ],
+      "filing_date": "2026-02-15", "judgment_date": "2026-05-20", "notification_date": "2026-06-01",
+      "judgment_summary": "الحكم بأحقية المؤجرة في زيادة الأجرة بنسبة 7% وفق المادة 8 بعد تعديلها.",
+      "cited_articles": ["RENT-8", "RENT-16"],
+      "prior_judgments": ["JUD-3"],
+      "appeal": {"procedure_type": "appeal", "filed_date": "2026-07-01", "appellant_party_id": "P-7", "fee_paid": true, "grounds_stated": true}
+    },
+    {
+      "id": "CASE-5", "case_no": 5,
+      "title": "مطالبة بتكاليف إصلاحات ضرورية",
+      "type": "maintenance", "court": "محكمة الصلح التجريبية - الدائرة الثانية",
+      "status": "under_appeal", "status_ar": "قيد الاستئناف",
+      "claim_amount": 3100, "currency": "دينار",
+      "parties": [
+        {"party_id": "P-8", "role": "plaintiff", "role_ar": "مدعية (مستأجرة)"},
+        {"party_id": "P-9", "role": "defendant", "role_ar": "مدعى عليه (مؤجر)"}
+      ],
+      "filing_date": "2026-01-12", "judgment_date": "2026-04-20", "notification_date": "2026-04-26",
+      "judgment_summary": "الحكم بإلزام المؤجر بدفع تكاليف الإصلاحات الضرورية البالغة 3100 دينار.",
+      "cited_articles": ["RENT-5"],
+      "prior_judgments": ["JUD-4"],
+      "appeal": {"procedure_type": "appeal", "filed_date": "2026-05-31", "appellant_party_id": "P-9", "fee_paid": true, "grounds_stated": true}
+    },
+    {
+      "id": "CASE-6", "case_no": 6,
+      "title": "مطالبة بحصة المصاريف المشتركة",
+      "type": "shared_expenses", "court": "محكمة الصلح التجريبية - الدائرة الثالثة",
+      "status": "under_appeal", "status_ar": "قيد الاستئناف",
+      "claim_amount": 5600, "currency": "دينار",
+      "parties": [
+        {"party_id": "P-10", "role": "plaintiff", "role_ar": "مدعية (مؤجرة)"},
+        {"party_id": "P-11", "role": "defendant", "role_ar": "مدعى عليها (مستأجرة)"}
+      ],
+      "filing_date": "2026-03-03", "judgment_date": "2026-06-28", "notification_date": "2026-07-05",
+      "judgment_summary": "الحكم بإلزام المستأجرة بدفع حصتها من المصاريف المشتركة البالغة 5600 دينار.",
+      "cited_articles": ["RENT-14"],
+      "prior_judgments": ["JUD-5"],
+      "appeal": {"procedure_type": "appeal", "filed_date": "2026-07-20", "appellant_party_id": "P-11", "fee_paid": false, "grounds_stated": true}
+    },
+    {
+      "id": "CASE-7", "case_no": 7,
+      "title": "دعوى استرداد تأمين بقيمة صغيرة",
+      "type": "deposit_refund", "court": "محكمة الصلح التجريبية - الدائرة الأولى",
+      "status": "under_appeal", "status_ar": "قيد الاستئناف",
+      "claim_amount": 800, "currency": "دينار",
+      "parties": [
+        {"party_id": "P-12", "role": "plaintiff", "role_ar": "مدعٍ (مستأجر سابق)"},
+        {"party_id": "P-13", "role": "defendant", "role_ar": "مدعى عليها (مؤجرة)"}
+      ],
+      "filing_date": "2026-05-04", "judgment_date": "2026-07-27", "notification_date": "2026-08-02",
+      "judgment_summary": "الحكم بإلزام المؤجرة برد مبلغ التأمين البالغ 800 دينار.",
+      "cited_articles": ["RENT-11"],
+      "prior_judgments": [],
+      "appeal": {"procedure_type": "appeal", "filed_date": "2026-08-20", "appellant_party_id": "P-13", "fee_paid": true, "grounds_stated": true}
+    },
+    {
+      "id": "CASE-8", "case_no": 8,
+      "title": "اعتراض على حكم غيابي بالأجور المستحقة",
+      "type": "unpaid_rent", "court": "محكمة الصلح التجريبية - الدائرة الثانية",
+      "status": "under_objection", "status_ar": "قيد الاعتراض",
+      "claim_amount": 2750, "currency": "دينار",
+      "parties": [
+        {"party_id": "P-14", "role": "plaintiff", "role_ar": "مدعٍ (مؤجر)"},
+        {"party_id": "P-15", "role": "defendant", "role_ar": "مدعى عليها (مستأجرة)"}
+      ],
+      "filing_date": "2026-06-14", "judgment_date": "2026-09-03", "notification_date": "2026-09-10",
+      "judgment_summary": "حكم غيابي بإلزام المستأجرة بدفع الأجور المستحقة البالغة 2750 دينار.",
+      "cited_articles": ["RENT-6", "RENT-9", "PROC-9"],
+      "prior_judgments": ["JUD-6"],
+      "appeal": {"procedure_type": "objection", "filed_date": "2026-09-17", "appellant_party_id": "P-15", "fee_paid": true, "grounds_stated": true}
+    },
+    {
+      "id": "CASE-9", "case_no": 9,
+      "title": "نزاع حول إثبات عقد إيجار غير مكتوب",
+      "type": "contract_proof", "court": "محكمة الصلح التجريبية - الدائرة الثالثة",
+      "status": "under_appeal", "status_ar": "قيد الاستئناف",
+      "claim_amount": 9000, "currency": "دينار",
+      "parties": [
+        {"party_id": "P-16", "role": "plaintiff", "role_ar": "مدعٍ (مستأجر)"},
+        {"party_id": "P-17", "role": "defendant", "role_ar": "مدعى عليها (مؤجرة)"}
+      ],
+      "filing_date": "2026-04-19", "judgment_date": "2026-09-28", "notification_date": "2026-10-04",
+      "judgment_summary": "الحكم برد الدعوى لعدم ثبوت عقد الإيجار غير المكتوب.",
+      "cited_articles": ["RENT-3", "RENT-4"],
+      "prior_judgments": [],
+      "appeal": {"procedure_type": "appeal", "filed_date": "2026-10-25", "appellant_party_id": "P-16", "fee_paid": true, "grounds_stated": false}
+    },
+    {
+      "id": "CASE-10", "case_no": 10,
+      "title": "استمرار عقد الإيجار بعد بيع المأجور",
+      "type": "ownership_transfer", "court": "محكمة الصلح التجريبية - الدائرة الأولى",
+      "status": "under_appeal", "status_ar": "قيد الاستئناف",
+      "claim_amount": 12000, "currency": "دينار",
+      "parties": [
+        {"party_id": "P-18", "role": "plaintiff", "role_ar": "مدعية (مستأجرة)"},
+        {"party_id": "P-19", "role": "defendant", "role_ar": "مدعى عليه (المالك الجديد)"}
+      ],
+      "filing_date": "2026-06-07", "judgment_date": "2026-10-12", "notification_date": "2026-10-18",
+      "judgment_summary": "الحكم باستمرار عقد الإيجار وحلول المالك الجديد محل المؤجر.",
+      "cited_articles": ["RENT-15"],
+      "prior_judgments": [],
+      "appeal": {"procedure_type": "appeal", "filed_date": "2026-11-10", "appellant_party_id": "P-20", "fee_paid": true, "grounds_stated": true}
+    }
+  ]
+}

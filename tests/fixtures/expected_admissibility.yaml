@@ -1,0 +1,69 @@
+# Expected admissibility outcomes for the synthetic cases (worked out by hand
+# from data/rules/admissibility.yaml and data/holidays.json). Kept out of
+# data/ so tools never see the answers. Used by Phase 4 and Phase 7 tests.
+#
+# deadline_raw: notification + period, before any extension
+# deadline:     after moving past weekends (Fri/Sat) and holidays
+# result:       admissible | inadmissible | not_applicable
+# failed:       the conditions that fail
+
+CASE-1:
+  edge_case: normal on-time appeal
+  deadline_raw: 2026-03-03
+  deadline: 2026-03-03
+  result: admissible
+  failed: []
+CASE-2:
+  edge_case: LATE appeal (filed 20 days after the deadline)
+  deadline_raw: 2026-03-31
+  deadline: 2026-03-31
+  result: inadmissible
+  failed: [filed_within_deadline]
+CASE-3:
+  edge_case: no judgment yet, nothing to appeal
+  deadline_raw: null
+  deadline: null
+  result: not_applicable
+  failed: [judgment_exists]
+CASE-4:
+  edge_case: filed ON the deadline day
+  deadline_raw: 2026-07-01
+  deadline: 2026-07-01
+  result: admissible
+  failed: []
+CASE-5:
+  edge_case: HOLIDAY in the window. Day 30 (Tue 26 May) is Eid al-Adha; Eid runs to Fri 29, then Sat 30 is weekend, so the deadline moves to Sun 31 May. A naive 30-day count would call this late.
+  deadline_raw: 2026-05-26
+  deadline: 2026-05-31
+  result: admissible
+  failed: []
+CASE-6:
+  edge_case: fee not paid
+  deadline_raw: 2026-08-04
+  deadline: 2026-08-04
+  result: inadmissible
+  failed: [fee_paid]
+CASE-7:
+  edge_case: claim below 1000, judgment is final
+  deadline_raw: 2026-09-01
+  deadline: 2026-09-01
+  result: inadmissible
+  failed: [appealable_amount]
+CASE-8:
+  edge_case: objection to a default judgment (10-day period)
+  deadline_raw: 2026-09-20
+  deadline: 2026-09-20
+  result: admissible
+  failed: []
+CASE-9:
+  edge_case: grounds of appeal not stated
+  deadline_raw: 2026-11-03
+  deadline: 2026-11-03
+  result: inadmissible
+  failed: [grounds_stated]
+CASE-10:
+  edge_case: appellant is not a party to the case
+  deadline_raw: 2026-11-17
+  deadline: 2026-11-17
+  result: inadmissible
+  failed: [appellant_is_party]

@@ -1,0 +1,60 @@
+# SYNTHETIC AND FICTIONAL DATA. Invented admissibility rules for a software demo,
+# based on the fictional procedure law in laws.json. Not legal advice.
+# بيانات تجريبية وهمية لأغراض العرض فقط.
+
+ruleset: admissibility
+description: Formal admissibility checks for a filed appeal or objection.
+
+# Deadline per procedure type. Counted from the day after notification
+# (PROC-6), extended past weekends and holidays (PROC-7, PROC-8).
+procedures:
+  appeal:
+    name_ar: استئناف
+    period_days: 30
+    starts_from: notification_date
+    source: PROC-5
+  objection:
+    name_ar: اعتراض على حكم غيابي
+    period_days: 10
+    starts_from: notification_date
+    source: PROC-9
+  cassation:
+    name_ar: تمييز
+    period_days: 30
+    starts_from: notification_date
+    source: PROC-11
+
+counting:
+  exclude_start_day: true          # PROC-6
+  extend_if_last_day_off: true     # PROC-7
+  calendar: data/holidays.json     # PROC-8
+
+# Checked in this order. Every condition is evaluated and reported, even
+# after one fails, so the checklist is always complete.
+conditions:
+  - id: judgment_exists
+    description_ar: صدور حكم وتبليغه
+    check: judgment_date and notification_date are set
+    source: PROC-2
+  - id: appellant_is_party
+    description_ar: المستأنف طرف في الدعوى
+    check: appeal.appellant_party_id is one of the case parties
+    source: PROC-3
+  - id: appealable_amount
+    description_ar: الحكم قابل للاستئناف من حيث القيمة
+    check: claim_amount >= min_claim_amount
+    applies_to: [appeal]
+    min_claim_amount: 1000
+    source: PROC-4
+  - id: filed_within_deadline
+    description_ar: تقديم الطعن ضمن الميعاد
+    check: appeal.filed_date <= computed deadline
+    source_by_procedure: {appeal: PROC-5, objection: PROC-9, cassation: PROC-11}
+  - id: grounds_stated
+    description_ar: بيان أسباب الطعن
+    check: appeal.grounds_stated is true
+    source: PROC-10
+  - id: fee_paid
+    description_ar: دفع الرسم
+    check: appeal.fee_paid is true
+    source: PROC-12
