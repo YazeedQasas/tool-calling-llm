@@ -2,3 +2,5 @@ openai>=1.40
 pyyaml>=6.0
 pytest>=8.0
 numpy>=1.26
+networkx>=3.2
+pyvis>=0.3.2

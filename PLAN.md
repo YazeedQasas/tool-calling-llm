@@ -290,3 +290,6 @@ Each phase lists: **Goal → Tasks → Done when.** Each phase adds only one new
 | 4 | **Arabic answers, English UI labels.** | |
 | 5 | **Phase 11 deferred** until after the pitch. | Default, not yet confirmed. |
 | 6 | **`hops=1`, `max_nodes=20`.** | Default, not yet confirmed. |
+| 2b | **Law nodes are returned but never expanded through** (`graph.no_expand_types`). | Every article is `PART_OF` its law, so expanding through the law would return the whole law at `hops=2`. |
+| 2b | **`max_nodes` counts the starting node**; edges are followed in both directions. | "The nodes around an entity" includes what points at it (e.g. PROC-13 → PROC-5). |
+| 2 | **Holidays kept** (`data/holidays.json`). | Considered removing; kept for the CASE-5 edge case (deadline on Eid). |

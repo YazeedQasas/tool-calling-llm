@@ -27,7 +27,11 @@ router:
 graph:
   hops: 1
   max_hops: 3
-  max_nodes: 20
+  max_nodes: 20               # total nodes returned, including the starting node
+  # Node types that are returned but never expanded through. Every article is
+  # PART_OF its law, so expanding through a Law would pull in the whole law at
+  # hops=2 instead of the articles that are actually linked.
+  no_expand_types: [Law]
 
 paths:
   data_dir: data
